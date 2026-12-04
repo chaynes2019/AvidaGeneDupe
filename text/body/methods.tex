@@ -56,7 +56,8 @@ However, the composition and location of inserted instructions vary according to
 Deletions acted identically across slip mutation variants, except slip-scatter, which randomized deletions uniformly across the genome.
 Where enabled, slip mutations occurred with 5\% probability per divide event.
 
-We also applied a \textbf{high mutation rate} control treatment, for which we increased the single instruction insertion/deletion rate to 0.0075, to result in approximately the same number of mutations per divide as under slip mutation.
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/6df94a7e9d2d1ad2411a9820f52c376e98e5f33f/experiments/2022-3-29-PaperDuplication/2022-3-29-High-Mutation.sh#L42
+We also applied a \textbf{high mutation rate} control treatment, for which additional single instruction insertion/deletion occured with probability 0.0075 per site, to result in approximately the same number of mutations per divide as under slip mutation.
 
 \subsection{Experimental design}
 
