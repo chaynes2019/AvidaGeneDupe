@@ -45,7 +45,7 @@ For symmetry, slip-insertions and slip-deletions were configured to occur with e
 Across trials, we assessed full-fledged slip-duplicate mutation in comparison with four variant mutation operators:
 1) \textit{slip-scramble}, where duplicated code was shuffled to test effects of sequence order,
 2) \textit{slip-random}, where duplicated code was replaced with random instructions to test effects of sequence content,
-3) \textit{slip-NOP}, where duplicated code was replaced with neutral (``no-operation'') instructions to test the effect of neutral increase in genome size, and
+3) \textit{slip-NOP}, where duplicated code was replaced with inert (``no-operation'') instructions to test the effect of neutral increase in genome size, and
 4) \textit{slip-scatter}, where duplicated code was dispersed across the genome to test the effect of insertion locality (Figure \ref{fig:slip_mut_variants}).
 % [x] @CAO: I don't think it's worth starting whole new runs now, but the one other treatment I know we've at least talked about in the past is something like "slip-background" which is like slip-random, but where we look at the background distribution of instructions in the population to bias the random probabilities.  This can help distinguish why slip-scramble does better than slip random -- is it the instructions in the genome itself, or is it just that these are more likely to be instructions that are generally useful which is why they were selected by evolution in the first place.
 
