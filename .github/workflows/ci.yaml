@@ -41,6 +41,7 @@ jobs:
 
   latex:
     name: Latex Build and Deploy
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-22.04
     container:
       image: kjarosh/latex:2024.4
