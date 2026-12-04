@@ -17,7 +17,7 @@ In some analyses, we report a count of adaptive phenotypic traits, ranging from 
 As a metric of complexity, logic tasks were categorized by minimum required NAND operations (Figure \ref{fig:slip_mut_variants}; \citealp{Lenski2003Evolutionary}).
 
 Except where otherwise noted, experiments began with a 100-instruction ancestral self-replicator.
-In all cases, mutations reducing genome size below 100 instructions were disallowed to ensure sufficient genetic material for phenotypic traits.
+In all cases, mutations reducing genome size below 100 instructions were reverted to ensure sufficient genetic material for phenotypic traits.
 Run length was 200,000 updates across all experiments, where a single update processes on average 30 genome instructions per organism.
 This duration was sufficient to observe at least 600 generations of evolution in all trials.
 We configured Avida's scheduler to ensure long genomes incurred no inherent disadvantage \citep{Ofria:2009avida}.
