@@ -40,9 +40,7 @@ For the purposes of this study, we augmented Avida with an additional mutation o
 When a slip mutation occurs, two sites in the offspring genome are randomly selected, defining the target segment for the operation.
 If the first site is upstream of the second, the slip mutation results in an insertion --- as if the organism's replication machinery had slipped backward during replication and copied a segment twice.
 If the second site is upstream of the first, the slip mutation results in a deletion --- as if the organism's replication machinery skipped over a genetic segment.
-As implemented, slip-insertions and slip-deletions occur with equal probability; thus, absent selection, this mutational process increases genome length variation but does not introduce an inherent bias on mean genome length.
-% [x] @CAO: I limited this to a "directional" bias and made clear that it IS a dynamic to increase length variation.  Are we sure there won't be a directional bias on genome length?  It might be worth doing a simulated run (if it's quick) without any selection to control for any bias that might occur.  Think about it this way: as you get bigger, the average slip is bigger, but as you get smaller the average slip is smaller, so bigger genomes will change faster.  That said, if you are length 100 and have a slip of size 50, in on direction it changes your size to 0.5 what it was, but in the other it changes it by 1.5.  Frankly, I'm just not sure what would happen.
-% @MAM good idea, did a quick random walk simulation and it looks like the mean value is stable https://gist.github.com/mmore500/92d2aee823b009319c47abab51e565cc
+For symmetry, slip-insertions and slip-deletions were configured to occur with equal probability. % 100-site lower bound is noted below
 
 Across trials, we assessed full-fledged slip-duplicate mutation in comparison with four variant mutation operators:
 1) \textit{slip-scramble}, where duplicated code was shuffled to test effects of sequence order,
