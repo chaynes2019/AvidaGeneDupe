@@ -26,7 +26,7 @@ We configured Avida's scheduler to ensure long genomes incurred no inherent disa
 
 % Avida organisms comprise a linear sequence of program instructions (\textit{i.e.,} its genotype), evaluated on an independent virtual processor.
 Avida genomes are linear sequences of instructions, each encoding one of 27 available operations for basic computations, execution flow control, input and output, and self-replication.
-The instruction set is Turing complete and valid in any possible ordering.
+The instruction set is Turing complete and syntactically valid in any possible ordering (though not necessarily a viable replicator).
 When an organism produced an offspring, we imposed extrinsic mutational operations on the offspring genome: substitution, insertion, deletion, and slip mutations.
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/375f1a3018669f50d00e4ce67b977931cf42f6d9/experiments/2022-3-29-PaperDuplication/hpcc/config/avida.cfg
 \textit{Copy mutations} introduce an erroneous \textit{substitution} where an instruction is written into the offspring genome instead of the intended instruction.
