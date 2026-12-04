@@ -32,7 +32,7 @@ Having observed that gene duplication can accelerate adaptive evolution beyond e
 For this purpose, we tested four variants of the \textit{slip-duplication} operator, disrupting duplicated material in different ways (Figure \ref{fig:slip_mut_variants}), as well as an additional ``high mutation rate'' treatment where single-site insertion/deletion mutations were applied in lieu of duplication.
 
 We found adaptation to strongly depend on the content of duplicated inserts.
-In all cases, partial analogs of gene duplication provided no adaptive benefit --- except for \textit{slip-scramble}, which randomized sequence order within duplicated regions (two-tailed Mann-Whitney U test, $p < 0.0001$; \Cref{fig:results_panels:ablation}).
+In all cases, partial analogs of gene duplication provided no apparent adaptive benefit --- except for \textit{slip-scramble}, which randomized sequence order within duplicated regions (two-tailed Mann-Whitney U test, $p < 0.0001$; \Cref{fig:results_panels:ablation}).
 However, \textit{slip-scramble} still underperformed full-fledged \textit{slip-duplicate}, tested via 100 additional trials to avoid multiple comparison (two-tailed Mann-Whitney U test, $W = 4305$; Bonferroni-adjusted $p < 0.02$). % stats from conference version of paper
 % p = 0.011
 Sequence order of inserts notably affected genome expansion, with \textit{slip-duplicate} yielding genomes nearly twice as large as \textit{slip-scramble} (491 $\pm$ SD 223 vs. 252 $\pm$ SD 105 sites; two-tailed Mann-Whitney U test, $U = 734$, $p < 0.001$; Figure~\ref{fig:ablation-site-counts}).
@@ -185,11 +185,11 @@ Exploring how these dynamics are shaped by mechanistic complications, such as re
 \subsection{Adaptation harnesses sequence information of duplications}
 
 In order to isolate how gene duplication facilitates adaptation, we tested a suite of partial analogs for full-fledged gene duplication (Figure~\ref{fig:slip_mut_variants}).
-Among these, insertions that increase genome size without propagating genetic information provided no adaptive benefit.
+Among these, insertions that increase genome size without propagating genetic information provided no apparent adaptive benefit.
 By contrast, both sequence duplications and shuffled duplications expedited adaptation, with the former (preserving sequence order) yielding the strongest effect (Figure~\ref{fig:results_panels}).
 These results show that, rather than just side effects on genome expansion and mutation supply, adaptation can specifically harness information content of duplications --- as in classical descriptions of subfunctionalization and neofunctionalization, where gene copies gain new functionality by specializing or diverging \citep{ohno1970evolution,Lynch2000}.
 
-In contrast to our long-genome control, no adaptive benefit arose from allowing inert inserts (Figure~\ref{fig:results_panels}).
+In contrast to our long-genome control, no apparent adaptive benefit arose from allowing inert inserts (Figure~\ref{fig:results_panels}).
 Despite opportunity to create increased genome length that advantages adaptation, relatively few inert inserts accumulated.
 Gene duplication induced much greater genome expansion than inert inserts --- by a factor of nearly 4$\times$, despite equivalent site-creation potential (Figure~\ref{fig:ablation-site-counts}).
 One possible explanation why few inert inserts fixed is selection against mutational load arising from additional genome sites.
