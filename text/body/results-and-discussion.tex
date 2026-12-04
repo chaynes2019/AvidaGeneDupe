@@ -117,8 +117,8 @@ However, in cases where duplication produced immediate gain-of-function, we stil
 
 \input{fig/num-coding-sites}
 
-In a final set of analyses, we broadened our scope to test how gene duplication affects overall genome architecture, focusing on robustness.
-We quantified robustness by counting ``critical'' genome sites, where single-site knockouts disrupted adaptive traits or were lethal.
+In a final set of analyses, we broadened our scope to test how gene duplication affects overall genome architecture, focusing on aspects of mutational robustness.
+Specifically, we tested sensitivity to single-site knockouts, counting ``critical'' sites where single-site knockouts disrupted adaptive traits or were lethal.
 
 One conventional perspective on gene duplication is that copied genetic material can improve robustness \citep{wagner1996genetic}.
 To assess this hypothesis, we assayed the impact of synthetic gene duplication mutations on evolved genomes from \textit{slip-duplicate} treatments.
@@ -131,9 +131,9 @@ A slight majority of sampled duplications (56\%) were fitness-neutral, producing
 On average, we found that these fitness-neutral duplications decreased coding site count by 3\% (bootstrapped 95\% CI [6.4, 7.3] sites; Figure \ref{fig:nulldist}). % 6.8 sites
 This effect remained robust in genomes with high phenotypic complexity; for instance, neutral duplications decreased coding site count by 3\% and 5\%, respectively, in genomes with 4- and 5-NAND traits (bootstrapped 95\% CIs [8.5, 9.9] and [7.2, 9.3] sites; Figure \ref{fig:nulldist}).
 % 9.2 and 8.3 sites
-Thus, short-term effects of gene duplication did, in fact, improve robustness.
+Thus, short-term effects of gene duplication did, in fact, reduce knockout sensitivity.
 
-Despite short-term robustness gains, however, gene duplication accrued many more critical coding sites over the long term --- 3.5$\times$ as many as baseline conditions by generation 600 (Mann-Whitney U test, $U=854$, $p << 0.0001$; Figure \ref{fig:num-coding-sites:active}). % p = 2.275468732265418e-09
+Despite this short-term gain in robustness, however, gene duplication accrued many more critical coding sites over the long term --- 3.5$\times$ as many as baseline conditions by generation 600 (Mann-Whitney U test, $U=854$, $p << 0.0001$; Figure \ref{fig:num-coding-sites:active}). % p = 2.275468732265418e-09
 At least in part, this effect likely arises from genome expansion.
 By generation 600, \textit{slip-duplicate} accrued about as many active coding sites as the long-genome control (Mann-Whitney U test, $U=361$, $p=0.19$; Figure \ref{fig:num-coding-sites:active}).
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/binder/binder/gain-mechanism.ipynb
