@@ -18,10 +18,6 @@ As a metric of complexity, logic tasks were categorized by minimum required NAND
 
 Except where otherwise noted, experiments began with a 100-instruction ancestral self-replicator.
 In all cases, mutations reducing genome size below 100 instructions were reverted to ensure sufficient genetic material for phenotypic traits.
-Run length was 200,000 updates across all experiments, where a single update processes on average 30 genome instructions per organism.
-% MAM: checked, Dec 7 2026
-% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/adaptive-evolution-rate2.ipynb?plain=1#L200-L203
-This duration was sufficient to observe at least 538 generations of evolution in all trials, which was used as endpoints for comparison (excl. Figure \ref{fig:adaptive-evolution-rate-poisson}).
 We configured Avida's scheduler to ensure long genomes incurred no inherent disadvantage \citep{Ofria:2009avida}.
 
 \subsection{Mutation operators}
@@ -65,6 +61,13 @@ Experiments were conducted in two phases.
 The first phase tested aggregate differences in evolutionary outcomes between surveyed slip duplication operator variants across runs, while the second focused more heavily on teasing apart evolutionary history and genetic structure within replicates.
 For this reason, first-phase experiments prioritized higher replicate counts, while second-phase experiments prioritized more detailed lineage tracking of individual genomic sites.
 We conducted 100 evolutionary replicates per treatment for first-phase experiments, and 30 replicates for second-phase experiments.
+
+Run length was 200,000 updates across all first-phase experiments, where a single update processes on average 30 genome instructions per organism.
+For second-phase experiments, lineage analyses required mutational metadata to be saved with lineage files to identify corresponding sites between parent and offspring.
+Due to memory constraints in processing this metadata, second-phase experiments were shortened to 50,000 updates (chosen as sufficient to encompass the bulk of adaptive evolution).
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/adaptive-evolution-rate2.ipynb?plain=1#L200-L203
+This duration was sufficient to observe at least 538 generations of evolution in all second-phase trials, which was used as an endpoint for comparison (excl. Figure \ref{fig:adaptive-evolution-rate-poisson}).
 
 First-phase experiments consisted of seven treatments: one baseline treatment with slip-duplication disabled, five experimental treatments corresponding to the five surveyed slip-duplication mutation operators shown in Figure \ref{fig:slip_mut_variants}, and a high mutation rate control.
 These treatments differed only in the available mutation operators and the rates at which those operators were applied.
@@ -114,10 +117,6 @@ Thus, comparing by update remains conservative as faster adaptation under \texti
 
 Time series assessments of evolutionary history were conducted using the ancestral lineage of the most abundant end-state genotype (``final dominant'').
 In a postprocessing step, we applied Avida's ``analyze mode'' to assess phenotypic traits at each step in the lineage leading to the final dominant genotype.
-
-For investigations involving the evolutionary history of individual genomic sites, we used mutational metadata saved with lineage files to identify corresponding sites between parent and offspring.
-Due to memory constraints, these analyses were conducted from population save files recorded at update 50,000 rather than the end-state population at update 200,000.
-This timepoint was chosen to encompass the phase in which the bulk of adaptive evolution had already transpired.
 % (see Figure \ref{fig:results_panels})
 
 % \subsection{Software and Data Availability} \label{sec:materials}
