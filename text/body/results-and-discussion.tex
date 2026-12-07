@@ -137,9 +137,13 @@ A slight majority of sampled duplications (56\%) were fitness-neutral, producing
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L2391
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1243
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1420
-On average, we found that these fitness-neutral duplications decreased coding site count by 3\% (mean 6.9 sites, bootstrapped 95\% CI [5.4, 8.1] sites; Figure \ref{fig:nulldist}).
-This effect remained robust in genomes with high phenotypic complexity; for instance, neutral duplications decreased coding site count by 3\% and 5\%, respectively, in genomes with 4- and 5-NAND traits (bootstrapped 95\% CIs [8.5, 9.9] and [7.2, 9.3] sites; Figure \ref{fig:nulldist}).
-% 9.2 and 8.3 sites
+On average, we found that these fitness-neutral duplications decreased coding site count by 6.9 sites, 12\% of the mean 57.9 preexisting coding sites (bootstrapped 95\% CI [5.4, 8.1] sites; median 3\% decrease; Figure \ref{fig:nulldist}).
+% MAM: checked, Dec 12 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L2723-L2726
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1278-L1281
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1515
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1518
+This effect remained robust in genomes with high phenotypic complexity; for instance, neutral duplications decreased coding site count by 9.2 and 8.3 sites on average in genomes with 4- and 5-NAND traits, respectively 14\% and 9\% of the mean 64.8 and 90.8 preexisting coding sites (bootstrapped 95\% CIs [6.9, 11.2] and [5.6, 10.6] sites; median 5\% and 3\% decreases; Figure \ref{fig:nulldist}).
 Thus, short-term effects of gene duplication did, in fact, reduce knockout sensitivity.
 
 Despite this short-term gain in robustness, however, gene duplication accrued many more critical coding sites over the long term --- 3.5$\times$ as many as baseline conditions by generation 600 (Mann-Whitney U test, $U=854$, $p << 0.0001$; Figure \ref{fig:num-coding-sites:active}). % p = 2.275468732265418e-09
