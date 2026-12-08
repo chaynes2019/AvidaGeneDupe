@@ -3,8 +3,8 @@
 \subsection{Evolution trials}
 
 We conducted experiments using a custom version of Avida v2.14.0, extended to implement gene duplication \citep{Ofria:2009avida}.
-Supporting software and executable notebooks for this work are freely available under the GNU GPL license, via GitHub at \url{https://github.com/chaynes2019/AvidaGeneDupe/} and archived via Zenodo \citep{haynes_2025,https://doi.org/10.25495/7gxk-rd71}.
-Simulation data is archived via the Open Science Framework at \url{https://osf.io/j5s4h/} \citep{Moreno_Haynes_2025,foster2017open}, provided with a CC-By Attribution 4.0 International license.
+Supporting software and executable notebooks for this work are freely available under the GNU GPL license, via GitHub at \url{https://github.com/chaynes2019/AvidaGeneDupe} and archived via Zenodo \citep{haynes_2025,https://doi.org/10.25495/7gxk-rd71}.
+Simulation data is archived via the Open Science Framework at \url{https://osf.io/j5s4h} \citep{Moreno_Haynes_2025,foster2017open}, provided with a CC-By Attribution 4.0 International license.
 Code used in this project incorporated numerous pieces of open-source scientific software \citep{2020SciPy-NMeth,harris2020array,reback2020pandas,mckinney-proc-scipy-2010,waskom2021seaborn,hunter2007matplotlib,moreno2023teeplot,r_core_team_r:_2015}.
 Experiments reported here extend an earlier conference publication \citep{lalejini2017gene}.
 
@@ -13,18 +13,16 @@ Tasks NOT, NAND, OR-NOT, AND, OR, AND-NOT, NOR, XOR, and EQUALS were supplied as
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/6df94a7e9d2d1ad2411a9820f52c376e98e5f33f/experiments/2022-3-29-PaperDuplication/hpcc/config/environment.cfg#L1-L9
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/6df94a7e9d2d1ad2411a9820f52c376e98e5f33f/avida/avida-core/source/main/cEnvironment.cc#L1711-L1713
 Completing a metabolic task accelerated an organism's genome evaluation two-fold, with benefit from multiple tasks compounding multiplicatively.
-In some analyses, we report a count of adaptive phenotypic traits, ranging from a minimum of 0 (\textit{i.e.,} the organism performs no tasks and receives no reward) to a maximum of 9 (\textit{i.e.,} the organism performs all 9 available tasks and receives the maximum reward).
+In some analyses, we report a count of adaptive phenotypic traits, ranging from a minimum of 0 (i.e., the organism performs no tasks and receives no reward) to a maximum of 9 (i.e., the organism performs all 9 available tasks and receives the maximum reward).
 As a metric of complexity, logic tasks were categorized by minimum required NAND operations (Figure \ref{fig:slip_mut_variants}; \citealp{Lenski2003Evolutionary}).
 
 Except where otherwise noted, experiments began with a 100-instruction ancestral self-replicator.
 In all cases, mutations reducing genome size below 100 instructions were reverted to ensure sufficient genetic material for phenotypic traits.
-Run length was 200,000 updates across all experiments, where a single update processes on average 30 genome instructions per organism.
-This duration was sufficient to observe at least 600 generations of evolution in all trials.
 We configured Avida's scheduler to ensure long genomes incurred no inherent disadvantage \citep{Ofria:2009avida}.
 
 \subsection{Mutation operators}
 
-% Avida organisms comprise a linear sequence of program instructions (\textit{i.e.,} its genotype), evaluated on an independent virtual processor.
+% Avida organisms comprise a linear sequence of program instructions (i.e., its genotype), evaluated on an independent virtual processor.
 Avida genomes are linear sequences of instructions, each encoding one of 27 available operations for basic computations, execution flow control, input and output, and self-replication.
 The instruction set is Turing complete and syntactically valid in any possible ordering (though not necessarily a viable replicator).
 When an organism produced an offspring, we imposed extrinsic mutational operations on the offspring genome: substitution, insertion, deletion, and slip mutations.
@@ -64,6 +62,14 @@ The first phase tested aggregate differences in evolutionary outcomes between su
 For this reason, first-phase experiments prioritized higher replicate counts, while second-phase experiments prioritized more detailed lineage tracking of individual genomic sites.
 We conducted 100 evolutionary replicates per treatment for first-phase experiments, and 30 replicates for second-phase experiments.
 
+Run length was 200,000 updates across all first-phase experiments, where a single update processes on average 30 genome instructions per organism.
+For second-phase experiments, lineage analyses required mutational metadata to be saved with lineage files to identify corresponding sites between parent and offspring.
+Due to memory constraints in processing this metadata, second-phase experiments were shortened to 50,000 updates (chosen as sufficient to encompass the bulk of adaptive evolution).
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/adaptive-evolution-rate2.ipynb?plain=1#L200-L203
+This duration was sufficient to observe at least 538 generations of evolution in all second-phase trials, which was used as an endpoint for comparison (excl. Figure \ref{fig:adaptive-evolution-rate-poisson}).
+To more cleanly isolate the effects of slip duplication and deletion, second-phase trials disabled single-site insertion and deletion mutations, as well as making faulty genome copy loops inviable.
+
 First-phase experiments consisted of seven treatments: one baseline treatment with slip-duplication disabled, five experimental treatments corresponding to the five surveyed slip-duplication mutation operators shown in Figure \ref{fig:slip_mut_variants}, and a high mutation rate control.
 These treatments differed only in the available mutation operators and the rates at which those operators were applied.
 First-phase data was used for analyses comparing evolved adaptive phenotypic traits between slip mutation operators.
@@ -75,7 +81,7 @@ First-phase data was used for analyses comparing evolved adaptive phenotypic tra
 For second-phase experiments, we included an additional \textbf{long-genome baseline treatment} to directly test the adaptive role of large genome size associated with slip-duplicators.
 Genomes in this treatment operated identically to those in the baseline treatment above, except that they were initialized with a 1,000-site ancestor created by extending the 100-site ancestor's \texttt{nop-C} padding region.
 The 1,000-site length was chosen to approximate the upper bound of genome sizes observed in first-phase slip-duplication treatment experiments.
-Second-phase data was used for analyses of task gain by complexity class (Figure \ref{fig:adaptive-evolution-rate}), analyses of coding site count trajectories (Figure \ref{fig:num-coding-sites}), potentiation analyses (Figures \ref{fig:potentiation} and \ref{fig:potentiation-supp}), and analyses of slip-duplication outcome distributions (Figure \ref{fig:nulldist}).
+Second-phase data was used for analyses of task gain by complexity class (Figure \ref{fig:adaptive-evolution-rate}), analyses of coding site count trajectories (Figure \ref{fig:num-coding-sites}), site history analyses (Figure \ref{fig:potentiation}), and analyses of slip-duplication outcome distributions (Figure \ref{fig:nulldist}).
 Adaptation outcomes shown in Figure \ref{fig:results_panels} were also derived from second-phase experiments.
 
 For experiments incorporating the long-genome baseline control, timecourses of adaptive evolution were compared in terms of generations, rather than in terms of updates (simulation timesteps).
@@ -97,7 +103,7 @@ Thus, comparing by update remains conservative as faster adaptation under \texti
 % % Slip-scatter treatment
 % The \textbf{slip-scatter treatment} helped us tease apart whether gene duplications promote evolvability because they inflate the effective mutation rate, generating increased amounts of genetic variation. This treatment allowed for mutations that, when triggered, could insert many random instructions into random locations in a genome (via the slip-scatter mutation operator).
 
-% In all experiments, organisms were limited to a minimum genome size (\textit{i.e.,} instruction sequence length) of 100\footnote{
+% In all experiments, organisms were limited to a minimum genome size (i.e., instruction sequence length) of 100\footnote{
 % In exploratory experiments, we found that, without enforcing a minimum genome size, slip mutations caused many lineages to quickly shrink in genome size because of inherent selection pressure for smaller genome size. Organisms became fast replicators but were then trapped on a local fitness optimum, unable to evolve to perform complex computational tasks.
 % }.
 % We limited the population size to 3600 and seeded each experiment with an ancestral genotype capable of self-replication, but no Logic-9 tasks.
@@ -112,10 +118,6 @@ Thus, comparing by update remains conservative as faster adaptation under \texti
 
 Time series assessments of evolutionary history were conducted using the ancestral lineage of the most abundant end-state genotype (``final dominant'').
 In a postprocessing step, we applied Avida's ``analyze mode'' to assess phenotypic traits at each step in the lineage leading to the final dominant genotype.
-
-For investigations involving the evolutionary history of individual genomic sites, we used mutational metadata saved with lineage files to identify corresponding sites between parent and offspring.
-Due to memory constraints, these analyses were conducted from population save files recorded at update 50,000 rather than the end-state population at update 200,000.
-This timepoint was chosen to encompass the phase in which the bulk of adaptive evolution had already transpired.
 % (see Figure \ref{fig:results_panels})
 
 % \subsection{Software and Data Availability} \label{sec:materials}

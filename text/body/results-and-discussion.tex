@@ -6,16 +6,23 @@
 
 In a first set of experiments, we investigated whether gene duplication can promote \textit{de novo} evolution of adaptive phenotypic traits.
 In evolutionary trials, \textit{slip-duplicate} replicates allowing duplications did evolve more adaptive traits than under baseline conditions (median 9 vs. 7 traits; two-tailed Mann-Whitney U test, $W = 562.5$, Bonferroni-adjusted $p << 0.0001$; Figure \ref{fig:results_panels:slip_duplication}). % medians from new data, other stats from conference version of paper
-In many cases, gene duplication drove substantial genome expansion --- inflations up to 10-fold in size, mean 546 sites (Figure \ref{fig:num-coding-sites:total}).
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L539
+% MAM: checked, Dec 7 2026
+In many cases, gene duplication drove substantial genome expansion --- inflations up to 10-fold in size, mean 539 sites by endpoint generation 538 (Figure \ref{fig:num-coding-sites:total}).
 To test whether genome size alone could account for gene duplication's adaptive benefit, we performed additional experiments incorporating a ``long-genome'' control treatment with 1,000-site genomes.
 
 \input{fig/adaptive-evolution-rate.tex}
 
 The long-genome control also outperformed adaptation under 100-site baseline conditions (Figure \ref{fig:adaptive-evolution-rate-agg}).
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/adaptive-evolution-rate2.ipynb?plain=1#L1151-L1180
+\unskip\footnote{%
+Supplemental experiments fixing point mutation at an invariant per-genome rate suggest faster adaptive evolution in the long-genome control may stem from genome size increasing mutational supply under per-site mutation (Figure \ref{fig:adaptive-evolution-rate-poisson}).}
 However, disaggregating by task complexity reveals that genome expansion alone primarily favors simple traits.
 For traits requiring 3 or fewer NANDs, adaptation in the long-genome control matched or exceeded gene duplication when compared generation-by-generation (Figure \ref{fig:adaptive-evolution-rate}).
-By contrast, the larger genome control failed to match duplication in promoting complex 4- and 5-NAND traits (Fisher's exact tests; 36/60 vs. 24/60, $p<0.05$ [4 components]; 10/30 vs. 2/30, $p<0.03$ [5 components]; Figure \ref{fig:adaptive-evolution-rate}).
-% https://github.com/chaynes2019/AvidaGeneDupe/blob/538ede79c7301f10718ca96c8dd38782b6882632/binder/adaptive-evolution-rate.ipynb
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/adaptive-evolution-rate2.ipynb?plain=1#L1199-L1210
+By contrast, the larger genome control failed to match duplication in promoting complex 4- and 5-NAND traits (Mann-Whitney U tests, generation 538; mean 4-NAND traits 1.17 vs. 0.40, $U=177$, $p<0.0001$; mean 5-NAND traits 0.23 vs. 0.00, $U=345$, $p<0.01$; Figure \ref{fig:adaptive-evolution-rate}).
 Thus, duplication specifically advantaged complex adaptation.
 
 % ---
@@ -52,7 +59,7 @@ Sequence order of inserts notably affected genome expansion, with \textit{slip-d
 % Second, we tested for signatures of evolutionary potentiation by gene duplications along lineage histories.
 % Finally, we examined how slip duplication influences genetic architecture with respect to brittleness and vestigial genetic material.
 
-\subsection{Duplicated sites are potentiated for complex tasks}
+\subsection{Duplications shape coding sites for complex traits}
 
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/4c7fa27229094adcb5bdb0b1aec541d0014b0fed/binder/hard-task-gain.ipynb
 %             H-statistic       p-value
@@ -89,29 +96,28 @@ Sequence order of inserts notably affected genome expansion, with \textit{slip-d
 
 Thus far, we have established that content of duplicative inserts can promote evolution of novel traits, with this effect biasing toward complex traits.
 % We next sought to characterize aspects of genetic architecture through which slip duplication drives adaptation.
-We next sought to test whether duplicated genetic material itself exhibits elevated potential to code for novel traits.
+We next sought to test whether duplicated genetic material itself was helping to code for adaptive traits.
 
-To address the question, we measured whether coding sites for novel adaptive traits were more likely to arise in genome regions that had previously been duplicated.
-High density for later coding sites would suggest that these regions are ``potentiated'' --- that is, possessing latent gene content prone to facilitate new traits \citep{Ferguson2023,Quandt2015,Blount2008}.
-Figure \ref{fig:potentiation} compares the involvement of sites having undergone duplication --- versus those that had not --- in coding for novel traits.
-For the simplest tasks, requiring only one NAND component, we found no potentiation by gene duplication.
-% https://github.com/chaynes2019/AvidaGeneDupe/blob/2d31c0bd0cc9bdbf4bb49224859d6bd165cd36c8/binder/hard-task-gain2.ipynb
-However, we found significant potentiation in duplicated regions for traits with two or more NAND components (one-sample Wilcoxon signed-rank tests; $n=56,59,52,20$ observations; Figure \ref{fig:potentiation}).
-Effect sizes on probability to code for novel traits were $1.6\times$, $1.6\times$, $1.2\times$, and $1.2\times$, respectively.
-Smaller effect sizes for 4- and 5-NAND tasks may in part reflect scarcity of unduplicated material at later generations (Figure \ref{fig:potentiation-supp}).
+To address the question, we measured whether sites coding for adaptive traits in final dominant genomes had undergone more duplication over their lineage history than other genome sites.
 
-One possible confounding factor in coding site analysis is mutational sensitivity of genome sites involved in organisms' self-replication loops.
-These sites are critical to viability, with lethal outcomes when knocked out.
-We found that these critical sites were indeed less likely to be involved in duplication and also less likely to be involved in coding for \textit{de novo} traits.
-% Hence, a spurious correlation could be introduced.
-However, after excluding fitness-critical sites from analysis, we still found generally similar potentiation signatures from duplication (Figure \ref{fig:potentiation-supp}).
+For the simplest available tasks requiring only one NAND component, we did not find excess duplications in coding site histories (Figure \ref{fig:potentiation}).
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1031-L1037
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1178-L1183
+However, for traits with two or more NAND components, coding site histories showed elevated duplication richness compared to the genome-wide average among possible coding sites (two-tailed one-sample Wilcoxon signed-rank tests; Figure \ref{fig:potentiation});
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1111-L1116
+median slip-insert enrichment values were $1.05\times$, $1.11\times$, $1.14\times$, and $1.14\times$ for 2-, 3-, 4-, and 5-NAND traits, respectively.
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1251-L1256
+Further, in direct comparison, we found enrichment for 4- and 5-NAND traits to exceed that for 1-NAND traits (two-tailed paired Wilcoxon signed-rank tests, $p=0.025$ and $p=0.014$).
 
-In addition to potentiating effects, gene duplications are also hypothesized to facilitate adaptation through direct effects --- for example, by altering gene product dosage \citep{kondrashov2012gene}.
+One possible explanation for this observed duplication richness of coding regions is that duplications might act to ``potentiate'' genetic building blocks for later evolution of adaptive traits \citep{Ferguson2023,Quandt2015,Blount2008}.
+However, gene duplications are also hypothesized to facilitate adaptation through direct effects --- for example, by altering gene product dosage \citep{kondrashov2012gene}.
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/61ea29d989ebc8ad83dcfee94f3fa556b81e3f78/binder/gain-mechanism.ipynb
-Indeed, we observed such direct effects in our system: a substantial fraction of novel gain-of-function steps on lineages coincided with duplications --- 41 of 174, or 23.6\%.
-However, in cases where duplication coincided with immediate gain-of-function, we still found evidence that sites coding for a new trait were more likely than chance to have been involved in earlier duplications (Figure \ref{fig:potentiation-supp}).
-% @AML, moved the line below to the discussion
-% Thus, the adaptive characteristics of slip duplication observed in our system seem likely to result from a combination of potentiation and direct facilitation.
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/gain-mechanism.ipynb?plain=1#L433
+Consistent with such direct effects, we did observe a substantial fraction of novel gain-of-function steps on lineages to directly coincide with duplications --- 80 of 312, or 25.6\%.
 
 \subsection{Duplication drives accumulation of vestigial coding sites}
 
@@ -128,16 +134,31 @@ A slight majority of sampled duplications (56\%) were fitness-neutral, producing
 % @AML: Moved next line to discussion
 % In line with evidence that duplication-associated redundancy can boost robustness \citep{Lynch2000}, fitness-neutral slip insertions did indeed tend to reduce the number of genome sites detectable as a single point of failure for performed tasks.
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/9fee1f13a8d31f25d1dd799c6a26f9b7fa617738/binder/indel-effect-nulldist.ipynb
-On average, we found that these fitness-neutral duplications decreased coding site count by 3\% (bootstrapped 95\% CI [6.4, 7.3] sites; Figure \ref{fig:nulldist}). % 6.8 sites
-This effect remained robust in genomes with high phenotypic complexity; for instance, neutral duplications decreased coding site count by 3\% and 5\%, respectively, in genomes with 4- and 5-NAND traits (bootstrapped 95\% CIs [8.5, 9.9] and [7.2, 9.3] sites; Figure \ref{fig:nulldist}).
-% 9.2 and 8.3 sites
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L2391
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1243
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1420
+On average, we found that these fitness-neutral duplications decreased coding site count by 6.9 sites, 12\% of the mean 57.9 preexisting coding sites (bootstrapped 95\% CI [5.4, 8.1] sites; median 3\% decrease; Figure \ref{fig:nulldist}).
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L2723-L2726
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1278-L1281
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1515
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1518
+This effect remained robust in genomes with high phenotypic complexity; for instance, neutral duplications decreased coding site count by 9.2 and 8.3 sites on average in genomes with 4- and 5-NAND traits, respectively 14\% and 9\% of the mean 64.8 and 90.8 preexisting coding sites (bootstrapped 95\% CIs [6.9, 11.2] and [5.6, 10.6] sites; median 5\% and 3\% decreases; Figure \ref{fig:nulldist}).
 Thus, short-term effects of gene duplication did, in fact, reduce knockout sensitivity.
 
-Despite this short-term gain in robustness, however, gene duplication accrued many more critical coding sites over the long term --- 3.5$\times$ as many as baseline conditions by generation 600 (Mann-Whitney U test, $U=854$, $p << 0.0001$; Figure \ref{fig:num-coding-sites:active}). % p = 2.275468732265418e-09
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L537-L539
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L577
+Despite this short-term gain in robustness, however, gene duplication accrued many more critical coding sites over the long term --- 3.6$\times$ as many as baseline conditions by endpoint generation 538 (Mann-Whitney U test, $U=853$, $p << 0.0001$; Figure \ref{fig:num-coding-sites:active}). % p = 2.6093996979250286e-09
 At least in part, this effect likely arises from genome expansion.
-By generation 600, \textit{slip-duplicate} accrued about as many active coding sites as the long-genome control (Mann-Whitney U test, $U=361$, $p=0.19$; Figure \ref{fig:num-coding-sites:active}).
-% https://github.com/chaynes2019/AvidaGeneDupe/blob/binder/binder/gain-mechanism.ipynb
-Despite comparable active coding sites, however, gene duplication accumulated 2.1$\times$ more vestigial coding sites (i.e., previously, but no longer, coding) compared to the long-genome control (Mann-Whitney U test, $U=630$, $p<0.01$; Figure \ref{fig:num-coding-sites:vestigial}). % p = 0.00794769551964776
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L578
+By endpoint generation 538, we detected no difference in active coding sites between \textit{slip-duplicate} and the long-genome control (Mann-Whitney U test, $U=409.5$, $p=0.55$; Figure \ref{fig:num-coding-sites:active}).
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L538-L539
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L624
+Despite comparable active coding sites, however, gene duplication accumulated 1.7$\times$ more vestigial coding sites (i.e., previously, but no longer, coding) compared to the long-genome control (Mann-Whitney U test, $U=604$, $p=0.023$; Figure \ref{fig:num-coding-sites:vestigial}). % p = 0.023159219886945887
 Thus, gene duplication appears to drive accumulation of unconstrained coding material, potentially recruitable for later innovation.
 
 % @AML: moved next line into discussion
@@ -160,7 +181,7 @@ Though necessarily limited in fully reflecting natural organisms, such digital m
 
 Our results demonstrate that gene duplications can promote the \textit{de novo} evolution of adaptive traits.
 Leveraging the unique tractability of our study system, we were able to explore causation in detail, revealing:
-(1) gene duplication especially potentiated complex traits;
+(1) gene duplication primarily benefited complex adaptation;
 (2) sequence content of duplications drove adaptation; and
 (3) though ultimately increasing total mutational sensitivity (despite initially buffering against it), duplicative genome expansion greatly accelerated the accumulation of neutral vestigial material.
 
@@ -196,13 +217,16 @@ One possible explanation why few inert inserts fixed is selection against mutati
 (Indeed, in preliminary experiments we found that mutational load frequently drove genome shrinkage in founding ancestors.)
 Gene duplication's strong effect entrenching genome expansion, compared to partial analogs that do not propagate genetic information, supports theory that ``lock-in'' by dose effects or contingent interdependencies (e.g., ``complexity ratchet'' effects \citep{Liard2020,Soyer2006,Luke2011,gould1996full}) is essential to retention of new genome content \citep{Innan2010,Wagner1998,Tautz1992,Force1999,Bergthorsson2007,Conant2008,Francino2005}.
 
-\subsection{Duplicated sites are potentiated for later adaptation}
+\subsection{Complex adaptive traits use duplicated gene material}
 
 Large-scale analyses of biological genomes report substantial content as having likely arisen by duplication \citep{teichmann_structural_1998,Teichmann:2004cz}.
-In our experiments, analysis of genome history allows us to draw direct connections between gene duplication and adaptation.
-Specifically, we found that (1) an outsized fraction of new adaptations arose in duplicated regions (Figure~\ref{fig:potentiation}) and (2) many gain-of-function events (41 of 174 along analyzed lineages) directly coincided with slip duplications.
-Thus, adaptive outcomes appear to reflect a combination of both potentiation and immediate effects.
-Lastly, echoing how gene duplication especially benefited complex adaptation, lineage analysis finds that duplicated sites potentiate only complex adaptations --- lending further credence to gene duplication as facilitating a ``building block'' mode of adaptation \citep{Jacob1977}.
+In our experiments, analysis of genome history allows us to assess the prevalence of duplications in coding material for adaptive traits.
+
+% MAM: checked, Dec 7 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/gain-mechanism.ipynb?plain=1#L433
+Specifically, we found that (1) coding material for adaptive traits comprised sites more heavily duplicated than expected by chance (Figure~\ref{fig:potentiation}) and (2) many gain-of-function events (80 of 312 along analyzed lineages) directly coincided with slip duplications.
+That coding sites for complex adaptive traits (i.e., $>1$-NAND tasks), in particular, were more heavily duplicated lends credence to gene duplication drawing on adaptive ``building blocks'' of existing functionality \citep{Jacob1977}.
+Together, these findings suggest that adaptive outcomes may reflect a combination of both potentiation and immediate effects.
 
 \subsection{Gene duplications accumulate vestigial coding material}
 
@@ -211,6 +235,6 @@ Over time, however, gene duplication actually led to more mutationally-sensitive
 One possible explanation is that, despite duplications boosting redundancy in the short term, long-term balance between drift and mutational load drives convergence towards similar mutational sensitivity for large genomes.
 
 % if single-site knockouts are
-Notably, gene duplication diverges from control treatments in greatly increasing net supply of vestigial coding sites under relaxed selection (Figure \ref{fig:num-coding-sites}).
+Notably, compared to control treatments, gene duplication supplies more vestigial coding sites under relaxed selection (Figure \ref{fig:num-coding-sites}).
 Thus, we observe gene duplication to reshape genome architecture by expanding size, but to also produce an outsized pool of defunct coding content --- ripe to be co-opted.
 Here, as throughout this study, site-by-site genome histories and robust experimental controls highlight an apparent evolutionary role of genetic information carried within duplications.
