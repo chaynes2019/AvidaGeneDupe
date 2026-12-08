@@ -105,11 +105,11 @@ To address the question, we measured whether sites coding for adaptive traits in
 
 % MAM: checked, Dec 8 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1031-L1037
-For the simplest available tasks requiring only one NAND component, we did not detect excess duplications in coding site histories ($p=0.20$; Figure \ref{fig:potentiation}).
+For the simplest available tasks requiring only one NAND component, we did not detect excess duplications in task coding site histories ($p=0.20$; Figure \ref{fig:potentiation}).
 % MAM: checked, Dec 7 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1031-L1037
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1178-L1183
-However, for traits with two or more NAND components, coding site histories showed elevated duplication richness compared to the genome-wide average among possible coding sites (two-tailed one-sample Wilcoxon signed-rank tests, $p=0.023$, $p=0.0010$, $p<0.0001$, and $p<0.0001$; Figure \ref{fig:potentiation});
+However, for traits with two or more NAND components, task coding site histories showed elevated duplication richness compared to the genome-wide average among possible task coding sites (two-tailed one-sample Wilcoxon signed-rank tests, $p=0.023$, $p=0.0010$, $p<0.0001$, and $p<0.0001$; Figure \ref{fig:potentiation});
 % MAM: checked, Dec 7 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1111-L1116
 median slip-insert enrichment values were $1.05\times$, $1.11\times$, $1.14\times$, and $1.14\times$ for 2-, 3-, 4-, and 5-NAND traits, respectively.
@@ -124,7 +124,7 @@ However, gene duplications are also hypothesized to facilitate adaptation throug
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/gain-mechanism.ipynb?plain=1#L433
 Consistent with such direct effects, we did observe a substantial fraction of gain-of-function steps on lineages to directly coincide with duplications --- 80 of 312 or 25.6\%, counting gains separately for each task and including secondary regains after earlier loss.
 
-\subsection{Duplication drives accumulation of vestigial coding sites}
+\subsection{Duplication drives accumulation of vestigial task coding sites}
 
 \input{fig/num-coding-sites}
 
@@ -143,27 +143,27 @@ A slight majority of sampled duplications (56\%) were fitness-neutral, producing
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L2391
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1243
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1420
-On average, we found that these fitness-neutral duplications decreased coding site count by 6.9 sites, 12\% of the mean 57.9 preexisting coding sites (bootstrapped 95\% CI [5.4, 8.1] sites; median 3\% decrease; Figure \ref{fig:nulldist}).
+On average, we found that these fitness-neutral duplications decreased task coding site count by 6.9 sites, 12\% of the mean 57.9 preexisting task coding sites (bootstrapped 95\% CI [5.4, 8.1] sites; median 3\% decrease; Figure \ref{fig:nulldist}).
 % MAM: checked, Dec 7 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L2723-L2726
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1278-L1281
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1515
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/indel-effect-nulldist.ipynb?plain=1#L1518
-This effect remained robust in genomes with high phenotypic complexity; for instance, neutral duplications decreased coding site count by 9.2 and 8.3 sites on average in genomes with 4- and 5-NAND traits, respectively 14\% and 9\% of the mean 64.8 and 90.8 preexisting coding sites (bootstrapped 95\% CIs [6.9, 11.2] and [5.6, 10.6] sites; median 5\% and 3\% decreases; Figure \ref{fig:nulldist}).
+This effect remained robust in genomes with high phenotypic complexity; for instance, neutral duplications decreased task coding site count by 9.2 and 8.3 sites on average in genomes with 4- and 5-NAND traits, respectively 14\% and 9\% of the mean 64.8 and 90.8 preexisting task coding sites (bootstrapped 95\% CIs [6.9, 11.2] and [5.6, 10.6] sites; median 5\% and 3\% decreases; Figure \ref{fig:nulldist}).
 Thus, short-term effects of gene duplication did, in fact, reduce knockout sensitivity.
 
 % MAM: checked, Dec 7 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L537-L539
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L577
-Despite this short-term gain in robustness, however, gene duplication accrued many more critical coding sites over the long term --- 3.6$\times$ as many as baseline conditions by endpoint generation 538 (Mann-Whitney U test, $U=853$, $p << 0.0001$; Figure \ref{fig:num-coding-sites:active}). % p = 2.6093996979250286e-09
+Despite this short-term gain in robustness, however, gene duplication accrued many more critical task coding sites over the long term --- 3.6$\times$ as many as baseline conditions by endpoint generation 538 (Mann-Whitney U test, $U=853$, $p << 0.0001$; Figure \ref{fig:num-coding-sites:active}). % p = 2.6093996979250286e-09
 At least in part, this effect likely arises from genome expansion.
 % MAM: checked, Dec 7 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L578
-By endpoint generation 538, we detected no difference in active coding sites between \textit{slip-duplicate} and the long-genome control (Mann-Whitney U test, $U=409.5$, $p=0.55$; Figure \ref{fig:num-coding-sites:active}).
+By endpoint generation 538, we detected no difference in active task coding sites between \textit{slip-duplicate} and the long-genome control (Mann-Whitney U test, $U=409.5$, $p=0.55$; Figure \ref{fig:num-coding-sites:active}).
 % MAM: checked, Dec 7 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L538-L539
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L624
-Despite comparable active coding sites, however, gene duplication accumulated 1.7$\times$ more vestigial coding sites (i.e., previously, but no longer, coding) compared to the long-genome control (Mann-Whitney U test, $U=604$, $p=0.023$; Figure \ref{fig:num-coding-sites:vestigial}). % p = 0.023159219886945887
+Despite comparable active task coding sites, however, gene duplication accumulated 1.7$\times$ more vestigial task coding sites (i.e., previously, but no longer, coding) compared to the long-genome control (Mann-Whitney U test, $U=604$, $p=0.023$; Figure \ref{fig:num-coding-sites:vestigial}). % p = 0.023159219886945887
 Thus, gene duplication appears to drive accumulation of unconstrained coding material, potentially recruitable for later innovation.
 
 % @AML: moved next line into discussion
@@ -236,10 +236,10 @@ Together, these findings suggest that adaptive outcomes may reflect a combinatio
 \subsection{Gene duplications accumulate vestigial coding material}
 
 Consistent with other findings that duplication-associated redundancy can boost robustness \citep{Lynch2000}, gene duplications tended to immediately reduce single points of failure detectable in knockouts (Figure \ref{fig:nulldist}).
-Over time, however, gene duplication actually led to more mutationally-sensitive coding sites --- similar in quantity to the long-genome control.
+Over time, however, gene duplication actually led to more mutationally-sensitive task coding sites --- similar in quantity to the long-genome control.
 One possible explanation is that, despite duplications boosting redundancy in the short term, long-term balance between drift and mutational load drives convergence towards similar mutational sensitivity for large genomes.
 
 % if single-site knockouts are
-Notably, compared to control treatments, gene duplication supplies more vestigial coding sites under relaxed selection (Figure \ref{fig:num-coding-sites}).
+Notably, compared to control treatments, gene duplication supplies more vestigial task coding sites under relaxed selection (Figure \ref{fig:num-coding-sites}).
 Thus, we observe gene duplication to reshape genome architecture by expanding size, but to also produce an outsized pool of defunct coding content --- ripe to be co-opted.
 Here, as throughout this study, site-by-site genome histories and robust experimental controls highlight an apparent evolutionary role of genetic information carried within duplications.
