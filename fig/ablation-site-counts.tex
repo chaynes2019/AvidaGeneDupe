@@ -16,11 +16,16 @@
     % https://github.com/chaynes2019/AvidaGeneDupe/blob/b21af5254a164b54a88aa97547e5bdc9e45fa96e/binder/fig-3-static-genomelength.ipynb?plain=1#L140-L146
     % https://github.com/chaynes2019/AvidaGeneDupe/blob/b21af5254a164b54a88aa97547e5bdc9e45fa96e/binder/fig-3-static-num-coding-sites.ipynb?plain=1#L131-L137
     \small Violin plots show genome size (panel \ref{fig:ablation-site-counts:genome-size}) and number of task coding sites (panel \ref{fig:ablation-site-counts:coding-site-counts}) in final dominant genotypes across $n=30$ replicates per treatment.
-    % https://github.com/chaynes2019/AvidaGeneDupe/blob/ecb7a0506d4233e57c0f7002b19ea09008dba847/binder/fig-3-static-genomelength.ipynb
-    % https://github.com/chaynes2019/AvidaGeneDupe/blob/ecb7a0506d4233e57c0f7002b19ea09008dba847/binder/fig-3-static-num-coding-sites.ipynb
-    Two-tailed Kruskal-Wallis tests indicate significant between-treatment variation in both genome size ($H = 130$, $p << 0.001$) and number of task coding sites ($H = 135$, $p << 0.001$).
-    After applying Bonferroni correction for three comparisons, two-tailed Mann-Whitney tests confirm that genome sizes are significantly smaller under the Slip-NOP treatment compared to Slip-scramble (124 $\pm$ SD 54 vs. 252 $\pm$ SD 105 sites, $U = 814$, $p < 0.001$) and Slip-duplication treatments (124 $\pm$ SD 54 vs. 491 $\pm$ SD 223 sites, $U = 877$, $p < 0.001$); genome sizes are also significantly smaller under the Slip-scramble treatment compared to Slip-duplication ($U = 734$, $p < 0.001$).
-    Similarly, the number of coding sites for metabolic tasks is significantly smaller under the Slip-NOP treatment compared to Slip-scramble (54 $\pm$ SD 10 vs. 88 $\pm$ SD 24 sites, $U = 811$, $p < 0.001$) and Slip-duplication treatments (54 $\pm$ SD 10 vs. 107 $\pm$ SD 23 sites, $U = 894$, $p < 0.001$); the number of task coding sites is also significantly smaller under the Slip-scramble treatment compared to Slip-duplication ($U = 654$, $p < 0.01$).
+    % MAM: checked, Dec 8 2026
+    % https://github.com/chaynes2019/AvidaGeneDupe/blob/df9097403e9d8a21e982a7e5dcfa4a9576f89ff8/binder/fig-3-static-genomelength.ipynb?plain=1#L1086
+    % https://github.com/chaynes2019/AvidaGeneDupe/blob/df9097403e9d8a21e982a7e5dcfa4a9576f89ff8/binder/fig-3-static-num-coding-sites.ipynb?plain=1#L1160
+    Kruskal-Wallis tests indicate significant between-treatment variation in both genome size ($H = 130$, $p << 0.001$) and number of task coding sites ($H = 136$, $p << 0.001$).
+    % https://github.com/chaynes2019/AvidaGeneDupe/blob/df9097403e9d8a21e982a7e5dcfa4a9576f89ff8/binder/fig-3-static-genomelength.ipynb?plain=1#L1087-L1089
+    % https://github.com/chaynes2019/AvidaGeneDupe/blob/df9097403e9d8a21e982a7e5dcfa4a9576f89ff8/binder/fig-3-static-genomelength.ipynb?plain=1#L1220-L1228
+    After applying Bonferroni correction for three comparisons, two-tailed Mann-Whitney tests confirm that genome sizes are significantly smaller under the Slip-NOP treatment compared to Slip-scramble (124 $\pm$ SD 54 vs. 253 $\pm$ SD 105 sites, $U = 814$, $p < 0.001$) and Slip-duplication treatments (124 $\pm$ SD 54 vs. 491 $\pm$ SD 223 sites, $U = 877$, $p < 0.001$); genome sizes are also significantly smaller under the Slip-scramble treatment compared to Slip-duplication ($U = 734$, $p < 0.001$).
+    % https://github.com/chaynes2019/AvidaGeneDupe/blob/df9097403e9d8a21e982a7e5dcfa4a9576f89ff8/binder/fig-3-static-num-coding-sites.ipynb?plain=1#L1161-L1163
+    % https://github.com/chaynes2019/AvidaGeneDupe/blob/df9097403e9d8a21e982a7e5dcfa4a9576f89ff8/binder/fig-3-static-num-coding-sites.ipynb?plain=1#L1303-L1311
+    Similarly, the number of coding sites for metabolic tasks is significantly smaller under the Slip-NOP treatment compared to Slip-scramble (54 $\pm$ SD 10 vs. 88 $\pm$ SD 23 sites, $U = 811$, $p < 0.001$) and Slip-duplication treatments (54 $\pm$ SD 10 vs. 107 $\pm$ SD 23 sites, $U = 894$, $p < 0.001$); the number of task coding sites is also significantly smaller under the Slip-scramble treatment compared to Slip-duplication ($U = 654$, $p < 0.01$).
     To account for prolonged copy times, comparisons to long-genome treatment normalize for generations elapsed (Figure \ref{fig:num-coding-sites}).
     }
     \label{fig:ablation-site-counts}
