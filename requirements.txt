@@ -349,6 +349,8 @@ soupsieve==2.6
     # via beautifulsoup4
 stack-data==0.6.3
     # via ipython
+symmetrybind==0.3.0
+    # via -r requirements.in
 teeplot==1.2.0
     # via -r requirements.in
 terminado==0.18.1
