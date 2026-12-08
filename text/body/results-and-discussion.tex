@@ -40,7 +40,7 @@ For this purpose, we tested four variants of the \textit{slip-duplication} opera
 
 We found adaptation to strongly depend on the content of duplicated inserts.
 In all cases, partial analogs of gene duplication provided no apparent adaptive benefit --- except for \textit{slip-scramble}, which randomized sequence order within duplicated regions (two-tailed Mann-Whitney U test, $p < 0.0001$; \Cref{fig:results_panels:ablation}).
-However, \textit{slip-scramble} still underperformed full-fledged \textit{slip-duplicate}, tested via 100 additional trials to reduce multiple comparison (two-tailed Mann-Whitney U test, $W = 4305$; Bonferroni-adjusted under precursory first-phase study design \citep{lalejini2017gene}; $p < 0.02$). % stats from conference version of paper
+However, \textit{slip-scramble} still underperformed full-fledged \textit{slip-duplicate}, tested via 100 additional trials to reduce multiple comparison (two-tailed Mann-Whitney U test, $W = 4305$; Bonferroni-adjusted under precursory first-phase study design \citep{lalejini2017gene}; $p = 0.011$). % stats from conference version of paper
 % p = 0.011
 Sequence order of inserts notably affected genome expansion, with \textit{slip-duplicate} yielding genomes nearly twice as large as \textit{slip-scramble} (491 $\pm$ SD 223 vs. 252 $\pm$ SD 105 sites; two-tailed Mann-Whitney U test, $U = 734$, $p < 0.001$; Figure~\ref{fig:ablation-site-counts}).
 
@@ -100,11 +100,13 @@ We next sought to test whether duplicated genetic material itself was helping to
 
 To address the question, we measured whether sites coding for adaptive traits in final dominant genomes had undergone more duplication over their lineage history than other genome sites.
 
-For the simplest available tasks requiring only one NAND component, we did not find excess duplications in coding site histories (Figure \ref{fig:potentiation}).
+% MAM: checked, Dec 8 2026
+% https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1031-L1037
+For the simplest available tasks requiring only one NAND component, we did not detect excess duplications in coding site histories ($p=0.20$; Figure \ref{fig:potentiation}).
 % MAM: checked, Dec 7 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1031-L1037
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1178-L1183
-However, for traits with two or more NAND components, coding site histories showed elevated duplication richness compared to the genome-wide average among possible coding sites (two-tailed one-sample Wilcoxon signed-rank tests; Figure \ref{fig:potentiation});
+However, for traits with two or more NAND components, coding site histories showed elevated duplication richness compared to the genome-wide average among possible coding sites (two-tailed one-sample Wilcoxon signed-rank tests, $p=0.023$, $p=0.0010$, $p<0.0001$, and $p<0.0001$; Figure \ref{fig:potentiation});
 % MAM: checked, Dec 7 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/64532d6a5d34e313ca8f1d4e7493c9614d8c5213/binder/hard-task-gain3.ipynb?plain=1#L1111-L1116
 median slip-insert enrichment values were $1.05\times$, $1.11\times$, $1.14\times$, and $1.14\times$ for 2-, 3-, 4-, and 5-NAND traits, respectively.
