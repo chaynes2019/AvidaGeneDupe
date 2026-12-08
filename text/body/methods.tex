@@ -13,7 +13,7 @@ Tasks NOT, NAND, OR-NOT, AND, OR, AND-NOT, NOR, XOR, and EQUALS were supplied as
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/6df94a7e9d2d1ad2411a9820f52c376e98e5f33f/experiments/2022-3-29-PaperDuplication/hpcc/config/environment.cfg#L1-L9
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/6df94a7e9d2d1ad2411a9820f52c376e98e5f33f/avida/avida-core/source/main/cEnvironment.cc#L1711-L1713
 Completing a metabolic task accelerated an organism's genome evaluation two-fold, with benefit from multiple tasks compounding multiplicatively.
-In some analyses, we report a count of adaptive phenotypic traits, ranging from a minimum of 0 (\textit{i.e.,} the organism performs no tasks and receives no reward) to a maximum of 9 (\textit{i.e.,} the organism performs all 9 available tasks and receives the maximum reward).
+In some analyses, we report a count of adaptive phenotypic traits, ranging from a minimum of 0 (i.e., the organism performs no tasks and receives no reward) to a maximum of 9 (i.e., the organism performs all 9 available tasks and receives the maximum reward).
 As a metric of complexity, logic tasks were categorized by minimum required NAND operations (Figure \ref{fig:slip_mut_variants}; \citealp{Lenski2003Evolutionary}).
 
 Except where otherwise noted, experiments began with a 100-instruction ancestral self-replicator.
@@ -22,7 +22,7 @@ We configured Avida's scheduler to ensure long genomes incurred no inherent disa
 
 \subsection{Mutation operators}
 
-% Avida organisms comprise a linear sequence of program instructions (\textit{i.e.,} its genotype), evaluated on an independent virtual processor.
+% Avida organisms comprise a linear sequence of program instructions (i.e., its genotype), evaluated on an independent virtual processor.
 Avida genomes are linear sequences of instructions, each encoding one of 27 available operations for basic computations, execution flow control, input and output, and self-replication.
 The instruction set is Turing complete and syntactically valid in any possible ordering (though not necessarily a viable replicator).
 When an organism produced an offspring, we imposed extrinsic mutational operations on the offspring genome: substitution, insertion, deletion, and slip mutations.
@@ -103,7 +103,7 @@ Thus, comparing by update remains conservative as faster adaptation under \texti
 % % Slip-scatter treatment
 % The \textbf{slip-scatter treatment} helped us tease apart whether gene duplications promote evolvability because they inflate the effective mutation rate, generating increased amounts of genetic variation. This treatment allowed for mutations that, when triggered, could insert many random instructions into random locations in a genome (via the slip-scatter mutation operator).
 
-% In all experiments, organisms were limited to a minimum genome size (\textit{i.e.,} instruction sequence length) of 100\footnote{
+% In all experiments, organisms were limited to a minimum genome size (i.e., instruction sequence length) of 100\footnote{
 % In exploratory experiments, we found that, without enforcing a minimum genome size, slip mutations caused many lineages to quickly shrink in genome size because of inherent selection pressure for smaller genome size. Organisms became fast replicators but were then trapped on a local fitness optimum, unable to evolve to perform complex computational tasks.
 % }.
 % We limited the population size to 3600 and seeded each experiment with an ancestral genotype capable of self-replication, but no Logic-9 tasks.
