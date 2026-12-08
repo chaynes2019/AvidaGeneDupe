@@ -1,16 +1,13 @@
 \begin{figure}
-\includegraphics[
-height=\linewidth,
-angle=90
-]{binder/binder/teeplots/density-norm=width+hue=components+viz=violinplot+x=components+y=is-task-coding-site+ext=.pdf}
+\centering
+\includegraphics[width=0.7\linewidth]{binder/binder/teeplots/density-norm=width+hue=components+viz=violinplot+x=components+y=slip-insert-enrichment+ext=.pdf}
 \caption{%
-  \textbf{Duplications provide \textit{de novo} coding sites for complex traits.}
+  \textbf{Coding regions for complex traits are duplication-rich.}
   \footnotesize
-  Enrichment measures density of coding sites for phenotypic traits in duplicated regions, normalized to neutral expectation.
-  Values greater than 1 indicate that coding sites are overrepresented in duplicated regions, compared to their background frequency.
-  % https://github.com/chaynes2019/AvidaGeneDupe/blob/b21af5254a164b54a88aa97547e5bdc9e45fa96e/binder/hard-task-gain2.ipynb?plain=1#L182-L184
-  % https://github.com/chaynes2019/AvidaGeneDupe/blob/b21af5254a164b54a88aa97547e5bdc9e45fa96e/binder/hard-task-gain2.ipynb?plain=1#L2555-L2559
-  Each observation gives enrichment of coding site density within duplicated regions at the first completion of an available task; observation counts are 48, 56, 59, 52, and 20, over 30 replicates.
-  Significance of deviation from null expectation of median value 1.0 is indicated with * ($p < 0.05$), ** ($p < 0.01$), or *** ($p < 0.001$) (one-tailed Wilcoxon signed-rank test).
+  Enrichment gives slip duplications per coding site, relative to genome-wide mean.
+  Enrichment values exceeding null expectation (i.e., 1.0, dashed reference) indicate overrepresentation of duplication events in given coding site histories; annotations report two-tailed Wilcoxon signed-rank tests: * ($p < 0.05$), ** ($p < 0.01$), or *** ($p < 0.001$).
+  Daggers ($\dagger$) indicate enrichment differing from 1-NAND traits (two-tailed paired Wilcoxon signed-rank test, $p < 0.05$).
+  Observations ($n$) are final dominant genomes with trait in given complexity class.
+  Due to indeterminate trait status and heightened mutational sensitivity, analysis excludes lethal knockouts (i.e., copy loop sites).
 } \label{fig:potentiation}
 \end{figure}
