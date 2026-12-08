@@ -33,23 +33,10 @@ for notebook in "${script_dir}/"*.ipynb; do
   echo "notebook ${notebook}"
   export NOTEBOOK_NAME="$(basename "${notebook%.*}")"
   export NOTEBOOK_PATH="$(realpath "${notebook}")"
-  # retry to ride out transient failures (e.g., HTTP 503 on data download)
-  max_attempts=3
-  for attempt in $(seq 1 "${max_attempts}"); do
-    echo "attempt ${attempt} of ${max_attempts} for ${notebook}"
-    if jupyter nbconvert \
-      --to notebook --execute --inplace \
-      --ExecutePreprocessor.timeout=600 \
-      "${notebook}"; then
-      break
-    elif (( attempt == max_attempts )); then
-      echo "${notebook} failed after ${max_attempts} attempts"
-      exit 1
-    else
-      echo "${notebook} failed, retrying in 60s"
-      sleep 60
-    fi
-  done
+  jupyter nbconvert \
+    --to notebook --execute --inplace \
+    --ExecutePreprocessor.timeout=600 \
+    "${notebook}"
 done
 
 shopt -u nullglob
