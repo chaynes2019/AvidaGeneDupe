@@ -24,6 +24,7 @@ polars
 pyarrow
 scipy
 seaborn
+statsmodels==0.14.6
 symmetrybind==0.3.0
 teeplot==1.2.0
 tqdm
