@@ -5,7 +5,7 @@
 \input{fig/results_panels_new.tex}
 
 In a first set of experiments, we investigated whether gene duplication can promote \textit{de novo} evolution of adaptive phenotypic traits.
-In evolutionary trials, \textit{slip-duplicate} replicates allowing duplications did evolve more adaptive traits than under baseline conditions (median 9 vs. 7 traits; two-tailed Mann-Whitney U test, $W = 562.5$, Bonferroni-adjusted $p << 0.0001$; Figure \ref{fig:results_panels:slip_duplication}). % medians from new data, other stats from conference version of paper
+In evolutionary trials, \textit{slip-duplicate} replicates allowing duplications did evolve more adaptive traits than under baseline conditions (median 9 vs. 7 traits; two-tailed Mann-Whitney U test, $W = 562.5$, Bonferroni-adjusted $p << 0.0001$, \citealp{lalejini2017gene}; Figure \ref{fig:results_panels:slip_duplication}). % medians from new data, other stats from conference version of paper
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L539
 % MAM: checked, Dec 7 2026
 In many cases, gene duplication drove substantial genome expansion --- inflations up to 10-fold in size, mean 539 sites by endpoint generation 538 (Figure \ref{fig:num-coding-sites:total}).
@@ -40,7 +40,7 @@ Having observed that gene duplication can promote adaptive evolution beyond effe
 For this purpose, we tested four variants of the \textit{slip-duplication} operator, disrupting duplicated material in different ways (Figure \ref{fig:slip_mut_variants}), as well as an additional ``high mutation rate'' treatment where single-site insertion/deletion mutations were applied in lieu of duplication.
 
 We found adaptation to strongly depend on the content of duplicated inserts.
-In all cases, partial analogs of gene duplication provided no apparent adaptive benefit --- except for \textit{slip-scramble}, which randomized sequence order within duplicated regions (two-tailed Mann-Whitney U test, $p < 0.0001$; \Cref{fig:results_panels:ablation}).
+In all cases, partial analogs of gene duplication provided no apparent adaptive benefit --- except for \textit{slip-scramble}, which randomized sequence order within duplicated regions (two-tailed Mann-Whitney U test, $p < 0.0001$, \citealp{lalejini2017gene}; \Cref{fig:results_panels:ablation}).
 However, \textit{slip-scramble} still underperformed full-fledged \textit{slip-duplicate}, tested via 100 additional trials per treatment to reduce multiple comparison (two-tailed Mann-Whitney U test, $W = 4305$; Bonferroni-adjusted under precursory first-phase study design \citealp{lalejini2017gene}; $p = 0.011$). % stats from conference version of paper
 % p = 0.011
 % MAM: checked, Dec 8 2026
