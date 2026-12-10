@@ -120,4 +120,10 @@ Time series assessments of evolutionary history were conducted using the ancestr
 In a postprocessing step, we applied Avida's ``analyze mode'' to assess phenotypic traits at each step in the lineage leading to the final dominant genotype.
 % (see Figure \ref{fig:results_panels})
 
+We characterized genome sites by assessing phenotypic effects of knockouts substituting individual sites with an inert placeholder.
+Sites were considered \textit{lethal} if the resulting genome was unable to self-replicate (i.e., copy loop disrupted).
+Otherwise, if a knockout disrupts an organism's tasks performed, it is considered a \textit{task coding site} for disrupted tasks.
+For a given genome, analysis differentiates between \textit{active} task coding sites and \textit{vestigial} task coding sites, which are not currently active but descend from a task coding site active in an ancestor.
+For this purpose, individual sites are traced across successive slip-duplications, with duplications inheriting their source site's history.
+
 % \subsection{Software and Data Availability} \label{sec:materials}
