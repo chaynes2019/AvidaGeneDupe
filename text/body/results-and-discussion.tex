@@ -131,12 +131,12 @@ Consistent with such direct effects, we did observe a substantial fraction of ga
 \input{fig/num-coding-sites}
 
 In a final set of analyses, we broadened our scope to test how gene duplication affects overall genome architecture, focusing on aspects of mutational robustness.
-Specifically, we tested sensitivity to single-site knockouts, counting ``critical'' sites where single-site knockouts disrupted adaptive traits.
-These task coding site counts exclude lethal knockouts (i.e., copy loop sites), due to indeterminate trait status.
+Specifically, we tested sensitivity to single-site knockouts, counting task coding sites (Methods).
+These task coding site counts exclude lethal sites (i.e., copy loop sites), due to indeterminate trait status.
 
 One conventional perspective on gene duplication is that copied genetic material can improve robustness \citep{wagner1996genetic}.
 To assess this hypothesis, we assayed the impact of synthetic gene duplication mutations on evolved genomes from \textit{slip-duplicate} treatments.
-For each genome, we applied one randomly-sampled duplication and measured change in critical site count.
+For each genome, we applied one randomly-sampled duplication and measured change in task coding site count.
 
 A slight majority of sampled duplications (56\%) were phenotypically neutral, producing no change in tasks performed.
 % @AML: Moved next line to discussion
@@ -158,7 +158,7 @@ Thus, short-term effects of gene duplication did, in fact, reduce knockout sensi
 % MAM: checked, Dec 7 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L537-L539
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L577
-Despite this short-term gain in robustness, however, gene duplication accrued many more critical task coding sites over the long term --- 3.6$\times$ as many as baseline conditions by endpoint generation 538 (Mann-Whitney U test, $U=853$, $p << 0.0001$; Figure \ref{fig:num-coding-sites:active}). % p = 2.6093996979250286e-09
+Despite this short-term gain in robustness, however, gene duplication accrued many more task coding sites over the long term --- 3.6$\times$ as many as baseline conditions by endpoint generation 538 (Mann-Whitney U test, $U=853$, $p << 0.0001$; Figure \ref{fig:num-coding-sites:active}). % p = 2.6093996979250286e-09
 At least in part, this effect likely arises from genome expansion.
 % MAM: checked, Dec 7 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/af35f5596906f5e2d59cd0e31e3b73f112d8a1b7/binder/num-coding-sites2.ipynb?plain=1#L578
