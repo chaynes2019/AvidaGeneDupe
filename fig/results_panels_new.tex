@@ -5,7 +5,7 @@
         height=4in,
         trim={0.2cm -1.5cm 0.2cm 0},
         clip
-      ]{binder/binder/teeplots/col=split+env=static+hue=treatment+inner=box+kind=violin+palette=set2-r+viz=catplot+x=treatment+y=tasks-present+ext=.pdf}%
+      ]{binder/binder/teeplots/col=split+env=static+hue=treatment+inner=box+kind=violin+palette=set2-r+viz=catplot+x=treatment+y=task-count+ext=.pdf}%
     \hspace*{-2.0cm}%
     \raisebox{0.125in}{%
       \includegraphics[
@@ -33,9 +33,10 @@
   \vspace{1ex}
 
   \caption{\textbf{Genetic content of duplications facilitates adaptive evolution.}
-    \small Violin plots show number of adaptive traits evolved in final dominant genotypes.
+    \small Violin plots (\labelcref{fig:results_panels:slip_duplication,fig:results_panels:ablation}) count adaptive traits evolved in final dominant genotypes at update 200,000.
     Asterisk (*) markers indicate treatments with greater adaptation compared to baseline (Mann-Whitney U test, $p < 0.0001$; \citealp{lalejini2017gene}).
-    Time series (\ref{fig:results_panels:time_series}) tracks acquisition of adaptive traits along lineages of final dominant genotypes; color-coding corresponds to violin plots.
+    % https://github.com/chaynes2019/AvidaGeneDupe/blob/528767f629bfb69a25b675ee7944e13e5c12cd63/experiments/2022-2-4-PaperDuplicationWMod/TaskCountDataTidierHPCCCopy.py#L36-L51
+    Time series (\labelcref{fig:results_panels:time_series}) tracks acquisition of adaptive traits over population histories (i.e., tasks performed by over 25\% of organisms); color-coding corresponds to violin plots.
     Error bands give bootstrapped 95\% CI of the mean over 30 replicates per treatment.
     % https://github.com/chaynes2019/AvidaGeneDupe/blob/b21af5254a164b54a88aa97547e5bdc9e45fa96e/binder/fig-3-static.ipynb?plain=1#L139-L145
 }
