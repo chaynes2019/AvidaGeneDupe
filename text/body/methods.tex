@@ -64,7 +64,7 @@ We conducted 100 evolutionary replicates per treatment for first-phase experimen
 
 Run length was 200,000 updates across all first-phase experiments, where a single update processes on average 30 genome instructions per organism.
 For second-phase experiments, lineage analyses required mutational metadata to be saved with lineage files to identify corresponding sites between parent and offspring.
-Due to memory constraints in processing this metadata, second-phase experiments were shortened to 50,000 updates (chosen as sufficient to encompass the bulk of adaptive evolution).
+Due to memory constraints in processing this metadata, second-phase lineage analyses used populations sampled at update 50,000 (chosen as sufficient to encompass the bulk of adaptive evolution).
 % MAM: checked, Dec 7 2026
 % https://github.com/chaynes2019/AvidaGeneDupe/blob/e576c575a588721f154a24715c8a728e7c7708e1/binder/adaptive-evolution-rate2.ipynb?plain=1#L200-L203
 This duration was sufficient to observe at least 538 generations of evolution in all second-phase trials, which was used as an endpoint for comparison (excl. Figure \ref{fig:adaptive-evolution-rate-poisson}).
@@ -116,7 +116,7 @@ Thus, comparing by update remains conservative as increased adaptation under \te
 % For subsequent Mann-Whitney U tests testing individual treatments against baseline, we applied Bonferroni correction for the five such comparisons.
 % Experimental design in our second-phase experiments did not require adjustments for multiple comparisons.
 
-Time series assessments of evolutionary history were conducted using the ancestral lineage of the most abundant end-state genotype (``final dominant'').
+Time series assessments of evolutionary history were conducted using the ancestral lineage of the most abundant end-state genotype (``final dominant''; first-phase experiments at update 200,000 and second-phase at update 50,000).
 In a postprocessing step, we applied Avida's ``analyze mode'' to assess phenotypic traits at each step in the lineage leading to the final dominant genotype.
 % (see Figure \ref{fig:results_panels})
 
