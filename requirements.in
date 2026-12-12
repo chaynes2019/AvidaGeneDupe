@@ -20,6 +20,7 @@ watermark==2.4.3
 matplotlib
 numpy
 pandas
+pingouin==0.5.5
 polars
 pyarrow
 scipy
