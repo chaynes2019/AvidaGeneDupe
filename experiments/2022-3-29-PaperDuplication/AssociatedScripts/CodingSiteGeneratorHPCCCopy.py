@@ -11,18 +11,15 @@ a Pandas dataframe for each task with a list of coding sites, viability sites, a
 This script begins by collecting the paths to all of the directories where data will be found, and then it
 proceeds to iterate through those directories and apply the same analysis to each in turn.
 
-
-
-
 '''
 
 
 import os
-import csv
 import numpy as np
 import pandas as pd
 import sys
 import uuid
+from natsort import natsorted
 
 desiredUpdateToAnalyze = sys.argv[1]
 
@@ -49,7 +46,11 @@ class Treatment():
         self.treatmentName = self.treatmentDir.split('/')[-1]
         self.treatmentDataframe = pd.DataFrame(columns = ["Run ID",
                                                           "Lineage Generation Index",
-                                                          "Task", 
+                                                          "Organism ID",
+                                                          "Update Born",
+                                                          "Generation Born",
+                                                          "Task",
+                                                          "Has Task", 
                                                           "Update Analyzed",
                                                           "Treatment",
                                                           "Task Coding Sites", 
@@ -72,13 +73,13 @@ Once all the run directories have been collated, the
 '''
 
 for subdir in os.listdir(dataDir):
-    if subdir not in ['Baseline-Treatment', 'Slip-duplicate']:
+    if subdir not in ["Baseline-Treatment", "Slip-duplicate", "Long-Ancestor-Control-Treatment"]:
         continue
     treatment = Treatment(os.path.join(dataDir,subdir))
     Treatments.append(treatment)
 
     for run_dir in os.listdir(treatment.treatmentDir):
-        if not 'run_' in run_dir:
+        if 'run_' not in run_dir:
             continue
         treatment.runDirectories.append(os.path.join(treatment.treatmentDir,run_dir))
 
@@ -86,7 +87,6 @@ for subdir in os.listdir(dataDir):
 def getOrganisms(filePath):
     with open(filePath,'r') as datFile:
         lines = datFile.readlines()
-        initalOrgPos = 0
         for k,line in enumerate(lines):
             if (line[0] != '') & (line[0] != '#') & (line[0] != '\n'):
                 initialOrgPos = k
@@ -116,20 +116,46 @@ def getDatFileHeaders(datFile):
         return formatLineTerms
 
 
-def getOrganismID(organismString):
-    analyzeOutputs = organismString.split()
+def getOrganismID(runDir, lineageGenerationIndex):
+    replicateData = os.path.join(runDir, f'Timepoint_{desiredUpdateToAnalyze}/data/detail_MostNumLineageAt{desiredUpdateToAnalyze}.dat')
+    datFileContents = getOrganisms(replicateData)
+    analyzedOrganism = datFileContents[lineageGenerationIndex]
+
+    analyzeOutputs = analyzedOrganism.split()
     ID = analyzeOutputs[0]
     return ID
 
-def getUpdateBorn(organismString):
-    analyzeOutputs = organismString.split()
+def getUpdateBorn(runDir, lineageGenerationIndex):
+    replicateData = os.path.join(runDir, f'Timepoint_{desiredUpdateToAnalyze}/data/detail_MostNumLineageAt{desiredUpdateToAnalyze}.dat')
+    datFileContents = getOrganisms(replicateData)
+    analyzedOrganism = datFileContents[lineageGenerationIndex]
+
+    analyzeOutputs = analyzedOrganism.split()
     updateBorn = analyzeOutputs[1]
     return updateBorn
 
-def getLength(runDir):
-    replicateData = os.path.join(runDir, f'Timepoint_{desiredUpdateToAnalyze}/data/detail_MostNumerousAt{desiredUpdateToAnalyze}.dat')
+def getParentDistance(runDir, lineageGenerationIndex):
+    replicateData = os.path.join(runDir, f'Timepoint_{desiredUpdateToAnalyze}/data/detail_MostNumLineageAt{desiredUpdateToAnalyze}.dat')
     datFileContents = getOrganisms(replicateData)
-    analyzedOrganism = datFileContents[-1]
+    analyzedOrganism = datFileContents[lineageGenerationIndex]
+
+    analyzeOutputs = analyzedOrganism.split()
+    depth = analyzeOutputs[2]
+    return depth
+
+def getDepth(runDir, lineageGenerationIndex):
+    replicateData = os.path.join(runDir, f'Timepoint_{desiredUpdateToAnalyze}/data/detail_MostNumLineageAt{desiredUpdateToAnalyze}.dat')
+    datFileContents = getOrganisms(replicateData)
+    analyzedOrganism = datFileContents[lineageGenerationIndex]
+
+    analyzeOutputs = analyzedOrganism.split()
+    depth = analyzeOutputs[3]
+    return depth
+
+def getLength(runDir, lineageGenerationIndex):
+    replicateData = os.path.join(runDir, f'Timepoint_{desiredUpdateToAnalyze}/data/detail_MostNumLineageAt{desiredUpdateToAnalyze}.dat')
+    datFileContents = getOrganisms(replicateData)
+    analyzedOrganism = datFileContents[lineageGenerationIndex]
     
     #-2 is used here because the length is being pulled from the MostNumerous.dat file in which the length is second-to-last
     length = int(analyzedOrganism.split()[-2])
@@ -140,10 +166,10 @@ def getViability(organism):
     viability = int(organism.split()[-2])
     return viability
 
-def getGenome(runDir):
-    replicateData = os.path.join(runDir, f'Timepoint_{desiredUpdateToAnalyze}/data/detail_MostNumerousAt{desiredUpdateToAnalyze}.dat')
+def getGenome(runDir, lineageGenerationIndex):
+    replicateData = os.path.join(runDir, f'Timepoint_{desiredUpdateToAnalyze}/data/detail_MostNumLineageAt{desiredUpdateToAnalyze}.dat')
     datFileContents = getOrganisms(replicateData)
-    analyzedOrganism = datFileContents[-1]
+    analyzedOrganism = datFileContents[lineageGenerationIndex]
     
     #-2 is used here because the length is being pulled from the MostNumerous.dat file in which the length is second-to-last
     genome = analyzedOrganism.split()[-1]
@@ -159,7 +185,7 @@ def knockoutDatGenome(dest,genome,orgCount):
     for instructionIndex,inst in enumerate(genome):
         knuckOutGenome = knockItOut(genome,instructionIndex)
         knuckOutGenomes.append('LOAD_SEQUENCE ' + knuckOutGenome + '\n')
-    writeFile = dest
+    
     knuckOutGenomes.append('LOAD_SEQUENCE ' + genome + '\n')
     dest.write('SET_BATCH {} \n\n'.format(orgCount))
     dest.writelines(knuckOutGenomes)
@@ -184,7 +210,7 @@ def knockoutDatFile(datFile,dest):
 def createDatAnalyzeCfg(runDir):
         datDir = os.path.join(runDir,f"Timepoint_{desiredUpdateToAnalyze}")
 
-        datFile = os.path.join(datDir,f"data/detail_MostNumerousAt{desiredUpdateToAnalyze}.dat")
+        datFile = os.path.join(datDir,f"data/detail_MostNumLineageAt{desiredUpdateToAnalyze}.dat")
             
         configFile = os.path.join(datDir,'informationAnalyzer.cfg')
         f = open(configFile,'w')
@@ -215,7 +241,7 @@ def executeInfoAnalysis(runDir):
     os.system('cp {}/environment.cfg .'.format(configDir))
     os.system('cp {}/events.cfg .'.format(configDir))
     os.system('cp {}/instset-heads___sensors_NONE.cfg .'.format(configDir))
-    os.system(f"./avida -set ANALYZE_FILE informationAnalyzer.cfg -a > analyze.log")
+    os.system("./avida -set ANALYZE_FILE informationAnalyzer.cfg -set STERILIZE_UNSTABLE 1 -a > analyze.log")
     os.system('rm avida')
     os.system('rm avida.cfg')
     os.system('rm default-heads.org')
@@ -241,6 +267,11 @@ def getTaskCodingSitesOverRun(knockoutDataFile):
 
     organismsTasks = getTasks(analyzedOrganism)
     
+    hasTask = [False for k in range(9)]
+    for k in range(9):
+        if organismsTasks[k] == 1:
+            hasTask[k] = True
+
     #codingSites is now a numpy array of boolean values; each row, col corresponds to task, genome site
     #and gives 1 if coding site, 0 if not
     codingSites = [[] for k in range(len(organismsTasks))]
@@ -273,9 +304,47 @@ def getTaskCodingSitesOverRun(knockoutDataFile):
 
     viabilitySites = sorted(list(viabilitySites))
 
-    return codingSites, viabilitySites, numCodingSites
+    return codingSites, viabilitySites, numCodingSites, hasTask
 
-def writeTaskCodingSitesInPandasDataFrame(treatment, lineageGenerationIndex, runDir, taskCodingSites, viabilitySites, numUniqueCodingSites):
+def getGenerationBornData(runDir):
+    dataDirectory = os.path.join(runDir, f"Timepoint_{desiredUpdateToAnalyze}/data")
+    organismsInLineage = getOrganisms(
+        os.path.join(dataDirectory, f"detail_MostNumLineageAt{desiredUpdateToAnalyze}.dat")
+    )
+
+    idList = []
+
+    for k, org in enumerate(organismsInLineage):
+        idList.append(
+            int(org.split()[0])
+            )
+    
+    organismsInSpop = getOrganisms(
+        os.path.join(runDir, f"data/detail-{desiredUpdateToAnalyze}.spop")
+    )
+
+    organismsFromSpop = []
+    for org in organismsInSpop:
+        id = int(org.split()[0])
+        if id in idList:
+            organismsFromSpop.append(org)
+
+    organismsFromSpop = natsorted(organismsFromSpop)
+    
+    generationBornData = []
+    for k, org in enumerate(organismsFromSpop):
+        generationBorn = int(org.split()[10])
+        generationBornData.append(generationBorn)
+
+    return generationBornData
+
+def writeTaskCodingSitesInPandasDataFrame(treatment,
+                                          lineageGenerationIndex,
+                                          runDir, taskCodingSites,
+                                          viabilitySites,
+                                          numUniqueCodingSites,
+                                          hasTask,
+                                          generationBornData):
     runDirElements = runDir.split('/')
     runName = runDirElements[-1]
 
@@ -289,7 +358,14 @@ def writeTaskCodingSitesInPandasDataFrame(treatment, lineageGenerationIndex, run
                  "XOR",
                  "EQUALS"]
 
-    genomeLength = getLength(runDir)
+    #print(f"Lineage Generation Index = {lineageGenerationIndex}")
+    id = getOrganismID(runDir, lineageGenerationIndex)
+    updateBorn = getUpdateBorn(runDir, lineageGenerationIndex)
+    generationBorn = generationBornData[lineageGenerationIndex]
+    genomeLength = getLength(runDir, lineageGenerationIndex)
+    #print(f"Genome Length = {genomeLength}")
+    #genome = getGenome(runDir, lineageGenerationIndex)
+    #print(f"Genome = {genome}")
 
     fracCodingSites = numUniqueCodingSites / genomeLength
     fracViabilitySites = len(viabilitySites) / genomeLength
@@ -300,15 +376,32 @@ def writeTaskCodingSitesInPandasDataFrame(treatment, lineageGenerationIndex, run
         viabilityToCodingRatio = 0
 
     for k in range(9):
-        rowName = f"{runName}," + f"{taskNames[k]}"
-        treatment.treatmentDataframe.loc[rowName] = [runName, lineageGenerationIndex, taskNames[k], desiredUpdateToAnalyze, treatment.treatmentName, taskCodingSites[k], len(taskCodingSites[k]), numUniqueCodingSites, viabilitySites, len(viabilitySites), genomeLength, fracCodingSites, fracViabilitySites, viabilityToCodingRatio, getGenome(runDir)]
+        rowName = f"{runName}," + f"{lineageGenerationIndex}," + f"{taskNames[k]}"
+        treatment.treatmentDataframe.loc[rowName] = [runName, lineageGenerationIndex, id, updateBorn, generationBorn, taskNames[k], hasTask[k], desiredUpdateToAnalyze, treatment.treatmentName, taskCodingSites[k], len(taskCodingSites[k]), numUniqueCodingSites, viabilitySites, len(viabilitySites), genomeLength, fracCodingSites, fracViabilitySites, viabilityToCodingRatio, getGenome(runDir, lineageGenerationIndex)]
 
 def getAndWriteTaskCodingSites(treatment, runDir):
-    lineageDetailFiles = [fileName for fileName in os.listdir(runDir) if "FitnessDifferences.dat" in fileName]
+    dataDir = os.path.join(runDir, f"Timepoint_{desiredUpdateToAnalyze}/data")
+    #The FitnessDifferences.dat files will be stored with the other
+    #analyze output files in the data subdirectory for the timepoint
+    lineageDetailFiles = [os.path.join(dataDir, fileName) for fileName in os.listdir(dataDir) if "FitnessDifferences.dat" in fileName]
+
+    generationBornData = getGenerationBornData(runDir)
+    
+    '''
+    Sort the lineage detail files list by number, allowing the program to write the
+    coding sites, et cetera, to the Pandas dataframe in the correct order
+    '''
+    lineageDetailFiles = natsorted(lineageDetailFiles)
+
+    '''
+    Go through the detail file of the knockout results for each member of the
+    lineage. Obtain their coding sites and viability sites and write it down
+    with other pertinent info in the Pandas dataframe
+    '''
     for k in range(len(lineageDetailFiles)):
         orgKnockoutDataFile = lineageDetailFiles[k]
-        taskCodingSites, viabilitySites, numUniqueCodingSites = getTaskCodingSitesOverRun(orgKnockoutDataFile)
-        writeTaskCodingSitesInPandasDataFrame(treatment, k, runDir, taskCodingSites, viabilitySites, numUniqueCodingSites)
+        taskCodingSites, viabilitySites, numUniqueCodingSites, has_task = getTaskCodingSitesOverRun(orgKnockoutDataFile)
+        writeTaskCodingSitesInPandasDataFrame(treatment, k, runDir, taskCodingSites, viabilitySites, numUniqueCodingSites, has_task, generationBornData)
 
 def writeExperimentTaskCodingSites(treatmentArray):
     for treatment in treatmentArray:
@@ -319,18 +412,17 @@ def writeExperimentTaskCodingSites(treatmentArray):
             createDatAnalyzeCfg(runDir)
             executeInfoAnalysis(runDir)
             
-        treatmentData = []
+        
         for runDir in treatment.runDirectories:
             getAndWriteTaskCodingSites(treatment, runDir)
             os.chdir(runDir)
-            os.system(f"rm -r Timepoint_{desiredUpdateToAnalyze}")
+            #os.system(f"rm -r Timepoint_{desiredUpdateToAnalyze}")
 
 linDatFile = ".dat"
 
 writeExperimentTaskCodingSites(Treatments)
 
 counter = 0
-
 for treatment in Treatments:
     print(treatment.treatmentDataframe)
     treatment.treatmentDataframe["Run UUID"] = uuid.uuid4()

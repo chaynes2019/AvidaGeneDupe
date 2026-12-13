@@ -37,18 +37,18 @@ do
     cp $${CONFIG_DIR}/avida.cfg .
     cp $${CONFIG_DIR}/default-heads.org .
     cp $${CONFIG_DIR}/environment.cfg .
-    cp $${CONFIG_DIR}/events.cfg .
+    cp $${CONFIG_DIR}/$eventFile .
     cp $${CONFIG_DIR}/instset-heads___sensors_NONE.cfg .
     cp $${CONFIG_DIR}/analyze_$${ANALYSIS_TIME}.cfg .
 
-    EXECUTE="avida -s $${SEED} -set COPY_MUT_PROB 0.0025 -set COPY_INS_PROB 0.0 -set COPY_DEL_PROB 0.0 -set DIVIDE_INS_PROB 0.05 -set DIVIDE_DEL_PROB 0.05 -set DIVIDE_SLIP_PROB $divSlipProb -set SLIP_FILL_MODE $slipFillMode"
+    EXECUTE="avida -s $${SEED} -set COPY_MUT_PROB 0.0025 -set COPY_INS_PROB 0.0 -set COPY_DEL_PROB 0.0 -set DIVIDE_INS_PROB 0.05 -set DIVIDE_DEL_PROB 0.05 -set DIVIDE_SLIP_PROB $divSlipProb -set SLIP_FILL_MODE $slipFillMode -set STERILIZE_UNSTABLE 1 -set EVENT_FILE $eventFile"
     ./$${EXECUTE} -set ANALYZE_FILE analyze_$${ANALYSIS_TIME}.cfg -a > analyze.log
 
     rm avida
     rm avida.cfg
     rm default-heads.org
     rm environment.cfg
-    rm events.cfg
+    rm $eventFile
     rm instset-heads___sensors_NONE.cfg
     rm analyze.cfg
 
