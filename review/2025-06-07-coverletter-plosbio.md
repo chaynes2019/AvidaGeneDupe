@@ -1,7 +1,7 @@
 Dear Editor,
 
 Ohno's 1970 hypothesis --- that gene duplication is a primary engine of evolutionary innovation --- has shaped half a century of molecular evolution research, yet direct experimental tests of its core claims remain remarkably scarce.
-Please find attached our manuscript, *Gene duplications potentiate adaptive evolution of complex traits*, which provides what we believe is the most direct evidence to date that gene duplication can potentiate _de novo_ evolution of complex adaptive traits.
+Please find attached our manuscript, *Gene duplications facilitate adaptive evolution of complex traits*, which provides what we believe is the most direct evidence to date that gene duplication can facilitate _de novo_ evolution of complex adaptive traits.
 
 **What is the scientific question you are addressing?**
 
@@ -13,9 +13,9 @@ We assess the specific contribution of genetic information contained in duplicat
 Comparing evolutionary trials with and without gene duplication, we demonstrate directly that gene duplication can systematically promote *de novo* evolution of adaptive traits.
 However, control treatments incorporating partial analogs of gene duplication reveal different mechanisms underlying simple versus complex adaptations.
 
-Genome expansion entrenched by sequence content of inserts promotes simple adaptations.
+Larger genomes alone suffice to promote simple adaptations.
 By contrast, complex adaptations depend more critically on the duplicated content of genetic insertions.
-Correspondingly, step-by-step analysis of lineage histories confirms that coding sites for complex traits disproportionately trace back to duplicated regions --- indicating direct potentiation for later adaptive evolution.
+Correspondingly, step-by-step analysis of lineage histories shows that duplication of coding sites amplifies downstream recruitment to code for new traits and, in particular, associate duplicated regions with decoupling raw coding material exapted to new traits from existing functionality.
 
 **What is the nature of the evidence you provide in support of your conclusion?**
 
@@ -46,7 +46,7 @@ By contrast, our focus pertains to neofunctionalization and evolutionary potenti
 > DuBose, J. G., & de Roode, J. C. (2024). The link between gene duplication and divergent patterns of gene expression across a complex life cycle. Evolution Letters, 8(5), 726–734. doi:10.1093/evlett/qrae028
 
 Applying a comparative approach establishes evidence for adaptive neo-functionalization of duplicated genes in monarch butterflies vis-a-vis shifts in expression patterns between lifecycle stages.
-Our experiments generally echo these findings, with newly evolved complex tasks tending to arise within duplicated segments.
+Our experiments generally echo these findings, with complex traits evolving under duplication recruiting more coding material decoupled from existing functions.
 
 **What significance do your results have for the field?**
 
@@ -56,7 +56,7 @@ We demonstrate that:
 2. this effect is pronounced for complex traits, and
 3. genetic information content propagated in duplications contributes to this advantage.
 
-This work delivers uniquely direct and thorough experimental evidence for how gene duplication drives adaptive evolution --- resolving detailed mechanistic interactions between duplicated sequence content, genome expansion, and evolutionary innovation.
+This work delivers uniquely direct and thorough experimental evidence for how gene duplication drives adaptive evolution --- disentangling contributions of duplicated sequence content, genome expansion, and mutational supply to evolutionary innovation.
 
 Experimental study of gene duplication's evolutionary consequences has recently begun to gain traction, with foundational _in vivo_ tests appearing in the past year (e.g., Mihajlovic et al. 2025, Tong et al. 2025).
 These initial efforts open an exciting empirical frontier, and our _in silico_ experiments offer a complementary lens that can help direct experimental focus by identifing the mechanisms and trait contexts where duplication's adaptive effects may be most pronounced.
@@ -71,6 +71,7 @@ From a science communication perspective, research working with "evolution in ac
 
 - ***Content of duplicative inserts entrenches genome expansion:*** Gene duplication produced markedly larger genome size, compared to ablation treatments where duplications did not preserve sequence content --- including treatments where inserts comprised fully neutral content.
 - ***Gene duplication boosts accumulation of vestigial coding sites:*** Duplication greatly increased previously-coding sites released from selection, beyond the impact of larger genome size alone.
+- ***Duplication amplifies exaptation of coding sites:*** Tracing individual sites through lineage histories, coding sites that were subsequently duplicated went on to contribute to more newly evolved traits than those never duplicated.
 
 **Is there additional information that we should take into account?**
 
