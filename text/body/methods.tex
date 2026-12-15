@@ -5,7 +5,7 @@
 We conducted experiments using a custom version of Avida v2.14.0, extended to implement gene duplication \citep{Ofria:2009avida}.
 Supporting software and executable notebooks for this work are freely available under the GNU GPL license, via GitHub at \url{https://github.com/chaynes2019/AvidaGeneDupe} and archived via Zenodo \citep{haynes_2025,https://doi.org/10.25495/7gxk-rd71}.
 Simulation data is archived via the Open Science Framework at \url{https://osf.io/j5s4h} \citep{Moreno_Haynes_2025,foster2017open}, provided with a CC-By Attribution 4.0 International license.
-Code used in this project incorporated numerous pieces of open-source scientific software \citep{2020SciPy-NMeth,harris2020array,reback2020pandas,mckinney-proc-scipy-2010,waskom2021seaborn,hunter2007matplotlib,moreno2023teeplot,r_core_team_r:_2015,ivanovic2023symmetry}.
+Code used in this project incorporated numerous pieces of open-source scientific software \citep{2020SciPy-NMeth,harris2020array,reback2020pandas,mckinney-proc-scipy-2010,waskom2021seaborn,hunter2007matplotlib,moreno2023teeplot,r_core_team_r:_2015,ivanovic2023symmetry,Vallat2018}.
 Experiments reported here extend an earlier conference publication \citep{lalejini2017gene}.
 
 Populations were well mixed and configured to the Avida default size of 3,600 organisms across all trials.
@@ -81,9 +81,14 @@ First-phase data was used for statistical analyses comparing evolved adaptive ph
 For second-phase experiments, we included an additional \textbf{long-genome baseline treatment} to directly test the adaptive role of large genome size associated with slip-duplicators.
 Genomes in this treatment operated identically to those in the baseline treatment above, except that they were initialized with a 1,000-site ancestor created by extending the 100-site ancestor's \texttt{nop-C} padding region.
 The 1,000-site length was chosen to approximate the upper bound of genome sizes observed in first-phase slip-duplication treatment experiments.
-Second-phase data was used for analyses of task gain by complexity class (Figure \ref{fig:adaptive-evolution-rate}), analyses of task coding site count trajectories (Figure \ref{fig:num-coding-sites}), site history analyses (Figure \ref{fig:potentiation}), and analyses of slip-duplication outcome distributions (Figure \ref{fig:nulldist}).
+Second-phase data was used for analyses of task gain by complexity class (Figure \ref{fig:adaptive-evolution-rate}), analyses of task coding site count trajectories (Figure \ref{fig:num-coding-sites}), site history analyses (Figures \ref{fig:enrichment} and \ref{fig:enrichment-supp}), and analyses of slip-duplication outcome distributions (Figure \ref{fig:nulldist}).
 Adaptation outcomes shown in Figure \ref{fig:results_panels} were also derived from second-phase experiments.
 For ease of reference, Table \ref{tab:datadesign} overviews described data design.
+
+To isolate effects of genome size from point mutation supply, we also conducted second-phase control trials with net point mutation rate held constant per-genome.
+Rather than per-site substitution, these trials drew a Poisson-distributed number of substitutions (mean 0.25 substitutions, comparable to the 100-site ancestor under baseline conditions); substitutions were then applied at random positions.
+Baseline and slip-duplicate trials in this ancillary control inadvertently retained first-phase single-site indel mutation configurations (at most once per offspring, probability 0.05); on average, however, fewer than 10 such mutations were detected per lineage. % https://osf.io/emh23
+We ran 30 replicates each of baseline, long-genome, and slip-duplicate treatments for 50,000 updates, comparing outcomes at generation 340 --- the deepest generational depth available across all final dominant lineages (Figure \ref{fig:adaptive-evolution-rate-poisson}).
 
 For experiments incorporating the long-genome baseline control, timecourses of adaptive evolution were compared in terms of generations, rather than in terms of updates (simulation timesteps).
 This strategy was necessary to account for the long-genome controls elapsing on the order of $10\times$ fewer generations than baseline conditions, since self-replication of longer genomes consumed more simulation updates.
@@ -118,6 +123,7 @@ Thus, comparing by update remains conservative as increased adaptation under \te
 % Experimental design in our second-phase experiments did not require adjustments for multiple comparisons.
 
 Time series assessments of evolutionary history were conducted using the ancestral lineage of the most abundant end-state genotype (``final dominant''; first-phase experiments at update 200,000 and second-phase at update 50,000).
+Where described, second-phase lineage analyses were restricted to generations 0 through 538 (the last generation reached by all runs across the baseline, slip-duplicate, and long-genome treatments).
 In a postprocessing step, we applied Avida's ``analyze mode'' to assess phenotypic traits at each step in the lineage leading to the final dominant genotype.
 % (see Figure \ref{fig:results_panels})
 
@@ -126,5 +132,15 @@ Sites were considered \textit{lethal} if the resulting genome was unable to self
 Otherwise, if a knockout disrupts an organism's tasks performed, it is considered a \textit{task coding site} for disrupted tasks.
 For a given genome, analysis differentiates between \textit{active} task coding sites and \textit{vestigial} task coding sites, which are not currently active but descend from a task coding site active in an ancestor.
 For this purpose, individual sites are traced across successive slip-duplications, with duplications inheriting their source site's history.
+
+For site history analyses (Figures \ref{fig:enrichment} and \ref{fig:enrichment-supp}), we considered a site \textit{exapted} to a novel task if it served as an initial coding site for the novel task after earlier coding for another task.
+A coding site was considered \textit{sole-task} for a novel task if, at that task's origin, it coded for that task alone; otherwise, it was considered \textit{multi-task}.
+We measured \textit{excess duplications} by counting slip duplications along a site's ancestral path, less the genome-wide mean across non-lethal sites.
+
+To analyze downstream exaptation of new coding material (Figure \ref{fig:enrichment:fate}), we identified all sites along lineage histories that transitioned from never before coding for any task to coding for a task for the first time.
+For each of these focal new-coding sites, we then identified task coding sites among its descendants and counted how many distinct new task discoveries these descendant task coding sites contributed to.
+To better characterize exaptation, focal new-coding sites were also compared against a randomly selected non-lethal, non-coding, never-before-coding site from the same genome.
+Focal new-coding sites were additionally classified by fate according to how many descendant copies were present at endpoint generation 538: \textit{lost} (no copies), \textit{singleton} (one copy), \textit{duplicated once} (two copies), or \textit{duplicated two or more times} (three or more copies).
+
 
 % \subsection{Software and Data Availability} \label{sec:materials}

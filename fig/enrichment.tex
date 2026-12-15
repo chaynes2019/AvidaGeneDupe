@@ -1,0 +1,73 @@
+\begin{figure}
+\centering
+% graphics and subcaptions in separate rows, to bottom-align graphics and top-align subcaptions
+\raisebox{-12.5pt}[\height][0pt]{\includegraphics[angle=90,width=0.48\linewidth]{binder/binder/teeplots/hue=sites+viz=fate-yield-plot+x=fate+y=new-tasks-yielded+ext=.pdf}}% angle undoes page rotation added by ci ghostscript; lowered so x axis lines up with panel b, zero depth so subcaptions stay put
+\hfill
+\includegraphics[width=0.48\linewidth]{binder/binder/teeplots/hue=treatment+viz=treatment-line-plot+x=components+y=exapted-coding-sites+ext=.pdf}
+
+\vspace{-2.5ex}
+
+\begin{subfigure}[t]{0.48\linewidth}
+  \centering
+  \caption{\footnotesize new coding sites are more often exapted to code for novel tasks (cf. comparator noncoding sites); slip-duplication increases net exaptation}
+  \label{fig:enrichment:fate}
+\end{subfigure}%
+\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+  \centering
+  \caption{\footnotesize novel tasks harness comparable exaptation in long-genome control vs. slip-duplicate treatment}
+  \label{fig:enrichment:exapted}
+\end{subfigure}
+
+\vspace{3ex}
+
+% graphics and subcaptions in separate rows, to bottom-align graphics and top-align subcaptions
+\raisebox{-2.9pt}{\includegraphics[width=0.509\linewidth,trim={0 0 0 0.22in},clip]{binder/binder/teeplots/hue=treatment+viz=treatment-line-plot+x=components+y=independent-coding-sites+ext=.pdf}}% key shared with panel b
+\hfill
+\raisebox{12.7pt}{\includegraphics[width=0.451\linewidth,trim={0 0 0 18pt},clip]{binder/binder/teeplots/viz=lineage-pairs-plot+x=coding-site+y=excess-duplications+ext=.pdf}}% raised so x axis lines up with panel c; empty top trimmed
+
+\vspace{-4.5ex}
+
+\begin{subfigure}[t]{0.509\linewidth}
+  \centering
+  \caption{\footnotesize under slip-duplication, new 4-NAND tasks recruit more coding sites decoupled from coding for other tasks (cf. long-genome control)}
+  \label{fig:enrichment:independent}
+\end{subfigure}%
+\hfill
+\begin{subfigure}[t]{0.451\linewidth}
+  \centering
+  \caption{\footnotesize among earlier coding sites exapted to novel 4-NAND tasks, those free from multi-task coding overlap underwent more duplication
+  }
+  \label{fig:enrichment:excess}
+\end{subfigure}
+
+\vspace{2ex}
+
+\caption{%
+  \textbf{Slip duplication amplifies coding site exaptation and decouples coding sites between tasks.}
+  \footnotesize
+  % https://github.com/chaynes2019/AvidaGeneDupe/blob/fe4f9114b4c828ac0fa3d9304d13e937e7930d18/binder/hard-task-gain3.ipynb?plain=1#L5503-L5512
+  % https://github.com/chaynes2019/AvidaGeneDupe/blob/fe4f9114b4c828ac0fa3d9304d13e937e7930d18/binder/hard-task-gain3.ipynb?plain=1#L5619-L5662
+  Compared to new coding sites with one surviving copy ($n=690$), those with two ($n=219$) and three or more ($n=470$) surviving copies exhibited stepwise increases in net downstream exaptation for novel tasks (two-tailed sign tests paired by lineage, Holm-corrected; both $p < 0.001$; Cohen's $g = 0.41$ and $0.50$; slip-duplicate treatment; panel \ref{fig:enrichment:fate}).
+  % https://github.com/chaynes2019/AvidaGeneDupe/blob/fe4f9114b4c828ac0fa3d9304d13e937e7930d18/binder/hard-task-gain3.ipynb?plain=1#L5802-L5835
+  Across classes of retained site, these coding sites were more likely to subsequently code for new tasks than comparator noncoding sites (two-tailed sign tests paired by lineage, Holm-corrected; all $p < 0.001$; $n = 30$, $27$, and $28$ lineages; panel \ref{fig:enrichment:fate}).
+  % https://github.com/chaynes2019/AvidaGeneDupe/blob/fe4f9114b4c828ac0fa3d9304d13e937e7930d18/binder/hard-task-gain3.ipynb?plain=1#L5503-L5512
+  Markers give mean unique \textit{de novo} tasks coded for by each focal site's descendants;
+  heavy markers pool focal sites across lineages and light markers pool within lineages.
+  % https://github.com/chaynes2019/AvidaGeneDupe/blob/d425fb68f82e01f421d4c78c258fe82ea697fab0/binder/hard-task-gain3.ipynb?plain=1#L6897-L6916
+  Though slip duplication amplifies later exaptation of individual coding sites, however, the long-genome control nonetheless exapts comparable numbers of earlier-coding sites per novel task (two-tailed Mann-Whitney U tests, Holm-corrected; all $p > 0.05$; panel \ref{fig:enrichment:exapted}).
+  We thus next examined whether duplications could instead facilitate adaptation by decoupling new-task coding material from existing tasks.
+  % https://github.com/chaynes2019/AvidaGeneDupe/blob/d425fb68f82e01f421d4c78c258fe82ea697fab0/binder/hard-task-gain3.ipynb?plain=1#L7089-L7108
+  For new lower-complexity tasks (1/2/3-NAND), long-genome lineages show comparable or more non-overlapped coding sites compared to slip-duplicate lineages (two-tailed Mann-Whitney U tests, Holm-corrected; 1-NAND $p = 0.02$, otherwise $p > 0.2$; panel \ref{fig:enrichment:independent}).
+  % https://github.com/chaynes2019/AvidaGeneDupe/blob/d425fb68f82e01f421d4c78c258fe82ea697fab0/binder/hard-task-gain3.ipynb?plain=1#L7089-L7108
+  However, for new higher-complexity 4-NAND tasks, long-genome lineages show substantially fewer non-overlapped coding sites than slip-duplicate lineages (two-tailed Mann-Whitney U test, Holm-corrected; $p = 0.02$; RBC $r = 0.56$; $n = 12$ and $27$ lineages; panel \ref{fig:enrichment:independent}).
+  % https://github.com/chaynes2019/AvidaGeneDupe/blob/d425fb68f82e01f421d4c78c258fe82ea697fab0/binder/hard-task-gain3.ipynb?plain=1#L7281-L7300
+  This pattern holds when restricted just to sites exapted from earlier coding material (i.e., excluding sites with no coding history, Figure \ref{fig:enrichment-supp}).
+  % https://github.com/chaynes2019/AvidaGeneDupe/blob/d425fb68f82e01f421d4c78c258fe82ea697fab0/binder/hard-task-gain3.ipynb?plain=1#L6636-L6650
+  Slip-duplication appears to facilitate functional decoupling of exapted sites, with heavier duplication differentiating new sole-task versus multi-task coding sites (two-tailed Wilcoxon signed-rank test paired by lineage; $p = 0.02$; $n = 20$ lineages, excluding $n=7$ with no multi-task 4-NAND sites exapted from earlier coding material; RBC $r = 0.63$; panel \ref{fig:enrichment:excess}).
+  Across panels, error bars give 95\% CI of the mean, bootstrapped by replicate lineage. 
+  Annotations give * ($p < 0.05$), ** ($p < 0.01$), *** ($p < 0.001$), or ns.
+  % https://github.com/chaynes2019/AvidaGeneDupe/blob/fe4f9114b4c828ac0fa3d9304d13e937e7930d18/binder/hard-task-gain3.ipynb?plain=1#L3045-L3046
+  Analyses exclude lethal knockout sites (i.e., copy loop) and use deepest generational depth available across all runs (538 generations) along final dominant lineages sampled at update 50,000.
+} \label{fig:enrichment}
+\end{figure}
